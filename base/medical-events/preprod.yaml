@@ -110947,7 +110947,6 @@ components:
           - value
           - system
           - code
-          - unit
           properties:
             value:
               type: number
@@ -110968,7 +110967,6 @@ components:
           - value
           - system
           - code
-          - unit
           properties:
             value:
               type: number
@@ -131057,15 +131055,10 @@ components:
                   required:
                     - coding
               description: Whether or how long patient abstained from food and/or drink
-          required:
-            - quantity
     Specimen_Container_Request_DecodedPayload:
       type: object
       required:
         - identifier
-        - type
-        - capacity
-        - specimen_quantity
       properties:
         identifier:
           type: string
