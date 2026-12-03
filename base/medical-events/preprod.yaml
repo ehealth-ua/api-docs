@@ -7467,6 +7467,9 @@ paths:
                           status:
                             example: "valid"
                             type: string
+                          explanatory_letter:
+                            type: string
+                            example: "Спостереження було відмінене у зв'язку з помилкою при виборі пацієнта"
                           diagnostic_report:
                             type: object
                             properties:
@@ -8586,6 +8589,9 @@ paths:
                         status:
                           example: "valid"
                           type: string
+                        explanatory_letter:
+                          type: string
+                          example: "Спостереження було відмінене у зв'язку з помилкою при виборі пацієнта"
                         diagnostic_report:
                           type: object
                           properties:
@@ -14314,6 +14320,9 @@ paths:
                         status:
                           example: "valid"
                           type: string
+                        explanatory_letter:
+                          type: string
+                          example: "Спостереження було відмінене у зв'язку з помилкою при виборі пацієнта"
                         diagnostic_report:
                           type: object
                           properties:
@@ -15401,6 +15410,9 @@ paths:
                           status:
                             example: "valid"
                             type: string
+                          explanatory_letter:
+                            type: string
+                            example: "Спостереження було відмінене у зв'язку з помилкою при виборі пацієнта"
                           diagnostic_report:
                             type: object
                             properties:
@@ -40391,6 +40403,9 @@ paths:
                         status:
                           example: "valid"
                           type: string
+                        explanatory_letter:
+                          type: string
+                          example: "Спостереження було відмінене у зв'язку з помилкою при виборі пацієнта"
                         diagnostic_report:
                           type: object
                           properties:
@@ -48058,6 +48073,9 @@ paths:
                           status:
                             example: "valid"
                             type: string
+                          explanatory_letter:
+                            type: string
+                            example: "Спостереження було відмінене у зв'язку з помилкою при виборі пацієнта"
                           diagnostic_report:
                             type: object
                             properties:
@@ -49164,6 +49182,9 @@ paths:
                         status:
                           example: "valid"
                           type: string
+                        explanatory_letter:
+                          type: string
+                          example: "Спостереження було відмінене у зв'язку з помилкою при виборі пацієнта"
                         diagnostic_report:
                           type: object
                           properties:
