@@ -15,8 +15,12 @@
   key its own host; empty = the document server (until a separate PIS host is confirmed).
 * components.schemas with the same name and different content (Response_OK, Response_Error, …) are renamed for every
   service but the first that has them: <Name>__<key>, with all $refs of that service rewritten. Identical ones are shared.
+* Every operation of a service in SUMMARY_PREFIX gets that prefix in its summary ("PIS. Get events list"), if it
+  does not have it yet — new operations included, on every build.
 * Tags with the same name and different descriptions get " (<Service title>)" appended for the later services.
-* info.description: one "## <Service title>" section per service (its own headings demoted one level).
+* info.description: overlay/overview.md (one "Overview" section; {{version:<service>}} = that service's info.version,
+  {{environment}} = "Environment: X" from the service descriptions). Without the template: one "## <Service title>"
+  section per service (its own headings demoted one level).
 """
 import copy
 import json
@@ -33,7 +37,24 @@ METHODS = ("get", "post", "put", "patch", "delete", "head", "options")
 SERVICES = [("general-mis", "mis", "General MIS"), ("medical-events", "me", "Medical Events"),
             ("ehealth-pis", "pis", "eHealth PIS"), ("ehealth-trusted-pis", "tpis", "eHealth Trusted PIS")]
 OUT = "ehealth"
+SUMMARY_PREFIX = {"ehealth-pis": "PIS", "ehealth-trusted-pis": "TRUSTED PIS"}
 VARIANT_SERVERS = json.loads(os.environ.get("ESOZ_VARIANT_SERVERS") or "{}")
+
+
+OVERVIEW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "overlay", "overview.md")
+
+
+def overview(versions, env):
+    """overlay/overview.md with versions and environment filled in; None if there is no template."""
+    if not os.path.exists(OVERVIEW):
+        return None
+    t = re.sub(r"(?s)^<!--.*?-->\s*", "", open(OVERVIEW, encoding="utf-8").read())
+    t = re.sub(r"\{\{version:([\w-]+)\}\}", lambda m: versions.get(m[1], ""), t)
+    t = t.replace("{{environment}}", (env or "").upper())
+    left = re.findall(r"\{\{[^}]*\}\}", t)
+    if left:
+        sys.exit(f"overlay/overview.md: unfilled placeholders {left}")
+    return t.strip()
 
 
 def j(v):
@@ -57,6 +78,7 @@ def main(site):
     merged["info"] = {**base["info"], "title": "eHealth API"}
     schemas, owner, tags, tag_owner, paths = {}, {}, [], {}, {}
     intro, report = [], {"renamed_schemas": {}, "renamed_tags": {}, "variants": []}
+    versions, env = {}, None
 
     for svc, key, title in SERVICES:
         doc = specs[svc]
@@ -107,8 +129,15 @@ def main(site):
         # intro
         d = (doc.get("info") or {}).get("description") or ""
         intro.append(f"## {title}\n\n" + re.sub(r"(?m)^(#{1,5}) ", r"#\1 ", d).strip())
+        versions[svc] = str((doc.get("info") or {}).get("version") or "")
+        env = env or (re.search(r"Environment:\W*([A-Za-z]+)", d) or [None, None])[1]
 
-    merged["info"]["description"] = "\n\n".join(intro)
+    for item in paths.values():
+        for m, op in item.items():
+            pre = SUMMARY_PREFIX.get(op.get("x-esoz-service")) if m in METHODS and isinstance(op, dict) else None
+            if pre and op.get("summary") and not re.match(rf"{re.escape(pre)}\b", op["summary"], re.I):
+                op["summary"] = f"{pre}. {op['summary']}"
+    merged["info"]["description"] = overview(versions, env) or "\n\n".join(intro)
     merged["tags"] = tags
     merged["paths"] = paths
     merged["components"] = {**(base.get("components") or {}), "schemas": schemas}

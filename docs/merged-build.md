@@ -1,0 +1,15 @@
+# Merged document: transformations
+
+Every change of the merged document is a build step, not a hand edit. `build/assemble_confluence_site.sh <env> <out>`
+applies all of them to whatever `base/` + `dist/` contain at build time, so new, changed or removed methods get the
+same treatment on the next build. After updating the specs, rebuild and walk this list.
+
+| # | Transformation | Applied by | Data | Check after a spec update |
+|---|---|---|---|---|
+| 1 | Four services merged into one document; same METHOD + path in several services kept separate as `<path>~pis` / `<path>~tpis`; clashing schemas renamed `<Name>__pis` / `<Name>__tpis` | `build/merge_services.py` | — | build log: operations count = sum of the four services |
+| 2 | Sidebar by Confluence structure (category → entity → methods, Confluence order) | `build/apply_confluence_tree.py tree / variants` | `overlay/confluence-tree.json` | methods left in old tags (log: "unmapped kept in") need mapping |
+| 3 | Metadata table on every linked method: ESOZ API ID (link to Confluence), Scope, Auth, Accessibility | `build/apply_confluence_links.py` | `overlay/confluence-links.json`, `overlay/auth.json` | new methods have no table until mapped and exported |
+| 4 | `PIS.` / `TRUSTED PIS.` prefix in the name of every eHealth PIS / Trusted PIS method | `build/merge_services.py` (`SUMMARY_PREFIX`) | — | automatic for new methods |
+| 5 | One "Overview" section instead of the four service intros; versions and environment filled in | `build/merge_services.py` | `overlay/overview.md` | review when a service intro changes in `base/` |
+| 6 | `~<key>` suffix hidden in shown and sent URLs | `build/suffix_keys_patch.py` | — | build log: "9 anchors ok" |
+| 7 | Old `/<service>/...` URLs → 301 to the merged document | `build/gen_old_links_map.py map` → `<out>/old-links.map`, `portal/nginx.merged.conf` | `overlay/old-urls.json` (frozen prod snapshot) | build fails if an old method has no target; after deploy `build/check_old_links.py <base-url>` |

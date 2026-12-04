@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Confluence link overlay: put the method metadata table (ESOZ API ID, Scope, Auth, Protocol, Accessibility, Link to
-Confluence) at the top of every operation's description.
+"""Confluence link overlay: put the method metadata table (ESOZ API ID linked to Confluence, Scope, Auth, Accessibility)
+at the top of every operation's description.
 
     build/apply_confluence_links.py <site-dir> [overlay/confluence-links.json]
 
@@ -51,22 +51,21 @@ def auth(key, op, item, path):
 
 
 def table(entry, key, op, item, path):
-    """The method metadata table (ESOZ docs rule, Apiary era): ESOZ API ID, Scope, Auth, Protocol, Accessibility,
-    Link to Confluence. Scope / Protocol / Public-Private come from the Confluence page's doc-template table."""
-    links = "<br>".join(f"[{cell(p['title'])}]({p['url']})" for p in entry["pages"])
+    """The method metadata table: ESOZ API ID (a link to its Confluence page), Scope, Auth, Accessibility.
+    Scope / Public-Private come from the Confluence page's doc-template table. The page title is not shown: it changes
+    in Confluence independently of a docs deploy, the ID does not."""
+    page = entry["pages"][0]
+    label = entry.get("api_id") or "Confluence page"
     scope = entry.get("scope")
     if scope:
         scope = ", ".join(f"`{s}`" for s in re.split(r"[,\s]+", scope.strip())) if SCOPES.fullmatch(scope.strip()) else cell(scope)
     deprecated = op.get("deprecated") or any("deprecated" in (p["title"] or "").lower() for p in entry["pages"])
     access = "Deprecated" if deprecated else entry.get("accessibility")
-    rows = [("ESOZ API ID", cell(entry["api_id"]) if entry.get("api_id") else None), ("Scope", scope),
-            ("Auth", auth(key, op, item, path)), ("Protocol", cell(entry["protocol"]) if entry.get("protocol") else None),
-            ("Accessibility", access), ("Link to Confluence", links)]
-    head, *rest = rows
+    rows = [("Scope", scope), ("Auth", auth(key, op, item, path)), ("Accessibility", access)]
     return (f"{START}\n"
-            f"| {head[0]} | {head[1] or '—'} |\n"
+            f"| ESOZ API ID | [{cell(label)}]({page['url']}) |\n"
             f"| --- | --- |\n"
-            + "".join(f"| {k} | {v or '—'} |\n" for k, v in rest)
+            + "".join(f"| {k} | {v or '—'} |\n" for k, v in rows)
             + f"{END}\n\n")
 
 
