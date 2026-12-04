@@ -20,7 +20,7 @@
       "page": "index.html",
       "slug": "general-mis",
       "source": "specs/general-mis.yaml",
-      "source_sha256": "22d90d47473906f4681fab803e169f311678d46018b5f890df20dc784079836e",
+      "source_sha256": "a3899326e948cfe4db1f921fed3b13466494008f55e859f370c722e1f3b709d7",
       "page_sha256": "5f3079ae3720858b6ff3f13be0ddfc82739a4d1170d46ab6229b9de9bb759965"
     },
     "scalar-docs/medical-events.json": {

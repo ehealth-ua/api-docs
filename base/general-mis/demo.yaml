@@ -100739,6 +100739,34 @@ paths:
               required:
                 - signed_content
                 - signed_content_encoding
+  /api/connections/decoded-payload:
+    post:
+      tags:
+        - Public. Medical Service Provider Integration Layer
+      summary: 'Payload: Create client connection'
+      operationId: dummy-post-api-connections
+      description: Build, sign (КЕП / UA-EDS) and base64-encode **the structure below** into `signed_content`. → [Create client connection](reference.html#general-mis-prod/tag/public-medical-service-provider-integration-layer/POST//api/connections)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - client_id
+                - redirect_uri
+              properties:
+                client_id:
+                  type: string
+                  example: 31848804-aa88-493d-8ac5-dc510b127974
+                  description: Client identifier
+                redirect_uri:
+                  type: string
+                  example: https://example.com
+                  description: Legal entity redirect uri
+      responses:
+        '200':
+          description: Success
   /api/persons/{person_id}/medication_requests/{medication_requests_id}/price_catalog_link:
     get:
       responses:
