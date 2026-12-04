@@ -189,7 +189,7 @@ CI на кожен PR перевіряє, що `dist/` відповідає `bas
 вони стають `/tag/<ENT-тег>/<METHOD><path>[~pis|~tpis]`. Щоб старі посилання (Confluence,
 листи, закладки) не зламались, nginx віддає 301 на нову адресу.
 
-- `overlay/old-urls.json` — знімок старих адрес з prod (`gen_old_links_map.py snapshot`).
+- `overlay/old-urls/<env>.json` — знімок старих адрес кожного середовища (`gen_old_links_map.py snapshot`).
   Його не перегенеровують після переходу: старих JSON на prod більше не буде.
 - `build/assemble_confluence_site.sh` кладе в корінь сайту `old-links.map`
   (`gen_old_links_map.py map`); збірка падає, якщо стара операція не має нової адреси.
@@ -197,10 +197,11 @@ CI на кожен PR перевіряє, що `dist/` відповідає `bas
 
 Чекліст деплою об'єднаного документа:
 
-1. Перед переходом оновити знімок з актуального prod:
-   `curl -s -o <dir>/prod-<service>.json https://docs.ehealth.gov.ua/scalar-docs/<service>.json`
-   для чотирьох сервісів, потім `build/gen_old_links_map.py snapshot <dir> > overlay/old-urls.json`.
+1. Перед переходом кожного середовища оновити його знімок з живої документації:
+   `curl -s -o <dir>/prod-<service>.json https://<docs-host>/scalar-docs/<service>.json`
+   для чотирьох сервісів (`docs.` / `docs-preprod.` / `docs-stage.` / `docs-demo.ehealth.gov.ua`), потім
+   `build/gen_old_links_map.py snapshot <dir> > overlay/old-urls/<env>.json`.
 2. Зібрати сайт (`build/assemble_confluence_site.sh <env> <out>`) і перевірити, що є `<out>/old-links.map`.
 3. Підставити `portal/nginx.merged.conf` замість `portal/nginx.conf`, `nginx -t`, reload.
 4. Після кожного деплою: reload nginx (мапа читається лише при старті/reload).
-5. Перевірити: `build/check_old_links.py https://docs.ehealth.gov.ua` — має бути 0 bad.
+5. Перевірити: `build/check_old_links.py https://<docs-host> overlay/old-urls/<env>.json` — має бути 0 bad.

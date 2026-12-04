@@ -33,6 +33,12 @@ def main(site):
                 "    <script>(function(){var m=location.pathname.match(/^\\/(" + "|".join(OLD) + ")(\\/.*)?$/);"
                 "if(m&&!/\\/tag\\/[^\\/]+\\/(GET|POST|PUT|PATCH|DELETE)\\//.test(m[2]||''))history.replaceState(null,'',(m[2]||'/')+location.search+location.hash);})();</script>\n    ")
         html = html.replace('<script src="/assets/confluence-tree-redirects.js">', shim + '<script src="/assets/confluence-tree-redirects.js">', 1)
+    if "merged-table-css" not in html:
+        # Scalar lays markdown tables out with equal fixed columns and breaks words anywhere: the Overview table's
+        # Service / Version columns became one letter wide. Column width by content; wrap only at spaces.
+        css = ("      /* merged-table-css */ .markdown table{table-layout:auto!important}"
+               ".markdown th,.markdown td{word-break:normal!important;overflow-wrap:break-word!important}\n    </style>")
+        html = html.replace("    </style>", css, 1)
     open(idx, "w", encoding="utf-8").write(html)
 
     bundle = os.path.join(site, "assets", "scalar.standalone.js")

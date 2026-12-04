@@ -1,21 +1,21 @@
 <!-- Merged-document overview (info.description), used by build/merge_services.py.
-     {{version:<service>}} = that service's info.version; {{environment}} = from the service descriptions. -->
+     {{version:<service>}} = that service's info.version; {{environment}} = from the service descriptions;
+     {{server:<service>}} = that service's host for this environment (overlay/service-servers.json).
+     A no-break space keeps the Version header and values on one line. -->
 ## Overview
 
 eHealth API is the API of the Ukrainian Health Services government institution back-end.
 This document combines four API specifications:
 
-| Service | What it covers | Version |
+| Service | Version ({{environment}}) | What it covers |
 |---|---|---|
-| General MIS | Master Patient Index (MPI); registries of medical institutions and doctors; Partnership Relation Management (PRM) — business relations between these three entities | {{version:general-mis}} |
-| Medical Events | Patients' medical data | {{version:medical-events}} |
-| eHealth PIS | Patient sign-in and sign-up with OAuth flow, including by a confidant person; patient data management (person details, authentication methods, declarations, etc.) | {{version:ehealth-pis}} |
-| eHealth Trusted PIS | Patient sign-in and sign-up for trusted PIS, including by a confidant person; patient data management | {{version:ehealth-trusted-pis}} |
+| General MIS | {{version:general-mis}} | Master Patient Index (MPI); registries of medical institutions and doctors; Partnership Relation Management (PRM) — business relations between these three entities |
+| Medical Events | {{version:medical-events}} | Patients' medical data |
+| PIS | {{version:ehealth-pis}} | Patient sign-in and sign-up with OAuth flow, including by a confidant person; patient data management (person details, authentication methods, declarations, etc.) |
+| Trusted PIS | {{version:ehealth-trusted-pis}} | Patient sign-in and sign-up for trusted PIS, including by a confidant person; patient data management |
 
-Environment: **{{environment}}**
-
-Each method starts with a metadata table: ESOZ API ID (a link to the method's Confluence
-page), Scope, Auth and Accessibility. All methods are REST.
+A method's name shows its service: `PIS.` — PIS, `TRUSTED PIS.` — Trusted PIS; a method without
+a prefix is MIS (General MIS or Medical Events).
 
 ### Public and private methods
 
@@ -23,23 +23,11 @@ The document contains both public (usually `/api/...`) and private methods. If y
 as an external API consumer, use only methods with **Accessibility: Public** in their
 metadata table.
 
-### API Design Principles
+### API Conventions
 
 This API follows the [Nebo #15 API Design Manifest](https://github.com/Nebo15/playbook/blob/master/api-design.md):
 standard HTTP verbs (`GET` to read, `POST` to create, `PUT`/`PATCH` to update, `DELETE` to
-remove), snake_case field names, and the response envelope described in API Conventions.
-
-**Pagination.** A list endpoint that supports cursor pagination returns a `paging` object:
-`limit`, `size` (items in this page), `has_more`, and a `cursors` object with
-`starting_after`/`ending_before`. Pass the last item ID as `starting_after` to fetch the next
-page, or `ending_before` for the previous one.
-
-**Validation errors.** A 422 validation error returns `error.invalid` — an array of
-`entry_type`/`entry`/`rules` objects: `entry_type` names the kind of input that failed (for
-example `json_data_property`), `entry` is its path (for example `$.cvv`), and `rules` lists
-each failed rule with its name and a human-readable description.
-
-### API Conventions
+remove), snake_case field names, and one response envelope (below).
 
 **Request ID.** Send a request-tracing value in the `X-Request-ID` header; the same value is
 echoed back in every response, in the `meta.request_id` field. Quote it when reporting an
@@ -53,6 +41,16 @@ original response instead of re-executing the operation. The response echoes it 
 **Error format.** Every error response follows the same envelope: `meta` (as above) plus an
 `error` object with `type` (a machine-readable error code) and `message` (a human-readable,
 developer-facing description).
+
+**Validation errors.** A 422 validation error returns `error.invalid` — an array of
+`entry_type`/`entry`/`rules` objects: `entry_type` names the kind of input that failed (for
+example `json_data_property`), `entry` is its path (for example `$.cvv`), and `rules` lists
+each failed rule with its name and a human-readable description.
+
+**Pagination.** A list endpoint that supports cursor pagination returns a `paging` object:
+`limit`, `size` (items in this page), `has_more`, and a `cursors` object with
+`starting_after`/`ending_before`. Pass the last item ID as `starting_after` to fetch the next
+page, or `ending_before` for the previous one.
 
 ### Access to medical data
 
@@ -88,13 +86,3 @@ A doctor may work at several institutions. Fetch the list of the user's work con
 apply the `legal_entity_id` filter on every request where this parameter is available, so the
 end user always knows in which context the entities are managed. If the API returns only one
 work context, you may hide the context picker.
-
-### PIS: hosts
-
-eHealth PIS and eHealth Trusted PIS methods are served from these hosts:
-
-| Environment | Host |
-|---|---|
-| DEMO | https://auth-demo.ehealth.gov.ua |
-| PREPROD | https://auth-preprod.ehealth.gov.ua |
-| PROD | to be confirmed |

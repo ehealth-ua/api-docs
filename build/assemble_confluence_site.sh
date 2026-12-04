@@ -30,5 +30,6 @@ node build/scalar_prebuild/prebuild.mjs "$OUT" index.html | tail -2
 node build/scalar_prebuild/prebuild.mjs "$OUT" index.html | tail -2
 "$PY" build/apply_confluence_tree.py variants "$OUT"
 if [[ "${MERGE:-1}" == "1" ]]; then
-  "$PY" build/gen_old_links_map.py map "$OUT/scalar-docs/ehealth.json" overlay/old-urls.json > "$OUT/old-links.map"
+  "$PY" build/gen_old_links_map.py map "$OUT/scalar-docs/ehealth.json" "overlay/old-urls/$ENV_NAME.json" > "$OUT/old-links.map.tmp"
+  mv "$OUT/old-links.map.tmp" "$OUT/old-links.map"
 fi

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """After deploying the merged doc: every old /<service>/... URL must 301 to a page that answers 200.
 
-Usage: build/check_old_links.py <base-url> [overlay/old-urls.json] [--sample N]
+Usage: build/check_old_links.py <base-url> [overlay/old-urls/prod.json] [--sample N]
   e.g. build/check_old_links.py https://docs.ehealth.gov.ua
 Exit 1 if any old operation URL does not redirect, or redirects back to a /<service>/ path.
 """
@@ -31,7 +31,7 @@ def head(opener, url):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     base = args[0].rstrip("/")
-    snap = json.load(open(args[1] if len(args) > 1 else "overlay/old-urls.json"))
+    snap = json.load(open(args[1] if len(args) > 1 else "overlay/old-urls/prod.json"))
     n = int(sys.argv[sys.argv.index("--sample") + 1]) if "--sample" in sys.argv else 0
     urls = [f"/{svc}/tag/{t}/{m}{p}" for svc, s in snap["services"].items() for t, m, p in s["operations"]]
     urls += [f"/{svc}" for svc in SERVICES] + [f"/{svc}/models" for svc in SERVICES]

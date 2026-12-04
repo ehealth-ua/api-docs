@@ -11,8 +11,9 @@
       /oauth/tokens~pis:  {post: <whole PIS operation>, servers?: [...], parameters?: [...]}
   variant key = short service name (pis, tpis, ...). Valid OpenAPI; each service's operation stays complete. The Scalar
   fork (build/suffix_keys_patch.py) drops "~<key>" wherever a URL is shown or sent, so the call is the real path, and
-  reads path-level `servers`. VARIANT_SERVERS (env ESOZ_VARIANT_SERVERS, JSON {"pis": "https://…"}) gives a variant
-  key its own host; empty = the document server (until a separate PIS host is confirmed).
+  reads operation- and path-level `servers`.
+* Every operation of a service listed in overlay/service-servers.json gets that service's host for this environment
+  as operation-level `servers`: eHealth PIS -> pis[-env] (API), its sign-in / sign-up pages -> pis-auth[-env].
 * components.schemas with the same name and different content (Response_OK, Response_Error, …) are renamed for every
   service but the first that has them: <Name>__<key>, with all $refs of that service rewritten. Identical ones are shared.
 * Every operation of a service in SUMMARY_PREFIX gets that prefix in its summary ("PIS. Get events list"), if it
@@ -38,19 +39,20 @@ SERVICES = [("general-mis", "mis", "General MIS"), ("medical-events", "me", "Med
             ("ehealth-pis", "pis", "eHealth PIS"), ("ehealth-trusted-pis", "tpis", "eHealth Trusted PIS")]
 OUT = "ehealth"
 SUMMARY_PREFIX = {"ehealth-pis": "PIS", "ehealth-trusted-pis": "TRUSTED PIS"}
-VARIANT_SERVERS = json.loads(os.environ.get("ESOZ_VARIANT_SERVERS") or "{}")
+SERVICE_SERVERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "overlay", "service-servers.json")
 
 
 OVERVIEW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "overlay", "overview.md")
 
 
-def overview(versions, env):
+def overview(versions, env, own, doc_server):
     """overlay/overview.md with versions and environment filled in; None if there is no template."""
     if not os.path.exists(OVERVIEW):
         return None
     t = re.sub(r"(?s)^<!--.*?-->\s*", "", open(OVERVIEW, encoding="utf-8").read())
-    t = re.sub(r"\{\{version:([\w-]+)\}\}", lambda m: versions.get(m[1], ""), t)
+    t = re.sub(r"\{\{version:([\w-]+)\}\}", lambda m: versions.get(m[1], "").replace(" ", "\u00a0"), t)
     t = t.replace("{{environment}}", (env or "").upper())
+    t = re.sub(r"\{\{server:([\w-]+)\}\}", lambda m: own.get(m[1], {}).get("api") or doc_server, t)
     left = re.findall(r"\{\{[^}]*\}\}", t)
     if left:
         sys.exit(f"overlay/overview.md: unfilled placeholders {left}")
@@ -120,8 +122,6 @@ def main(site):
                 else:   # same METHOD + path already owned by an earlier service -> variant leaf
                     vp = f"{p}~{key}"
                     vitem = paths.setdefault(vp, {})
-                    if VARIANT_SERVERS.get(key):
-                        vitem["servers"] = [{"url": VARIANT_SERVERS[key], "description": title}]
                     if item.get("parameters"):
                         vitem["parameters"] = item["parameters"]
                     vitem[m] = op
@@ -132,12 +132,22 @@ def main(site):
         versions[svc] = str((doc.get("info") or {}).get("version") or "")
         env = env or (re.search(r"Environment:\W*([A-Za-z]+)", d) or [None, None])[1]
 
-    for item in paths.values():
+    doc_server = ((merged.get("servers") or [{}])[0].get("url") or "").rstrip("/")
+    hosts = json.load(open(SERVICE_SERVERS, encoding="utf-8")) if os.path.exists(SERVICE_SERVERS) else {}
+    own = {svc: (((hosts.get(svc) or {}).get("hosts") or {}).get(doc_server) or {}) for svc, _, _ in SERVICES}
+    titles = {svc: t for svc, _, t in SERVICES}
+    for path, item in paths.items():
         for m, op in item.items():
+            svc = op.get("x-esoz-service") if m in METHODS and isinstance(op, dict) else None
+            if svc and own.get(svc):
+                auth_page = m == "get" and path.split("~")[0] in (hosts[svc].get("auth_paths") or [])
+                url = own[svc].get("auth" if auth_page else "api")
+                if url:
+                    op["servers"] = [{"url": url, "description": titles[svc]}]
             pre = SUMMARY_PREFIX.get(op.get("x-esoz-service")) if m in METHODS and isinstance(op, dict) else None
             if pre and op.get("summary") and not re.match(rf"{re.escape(pre)}\b", op["summary"], re.I):
                 op["summary"] = f"{pre}. {op['summary']}"
-    merged["info"]["description"] = overview(versions, env) or "\n\n".join(intro)
+    merged["info"]["description"] = overview(versions, env, own, doc_server) or "\n\n".join(intro)
     merged["tags"] = tags
     merged["paths"] = paths
     merged["components"] = {**(base.get("components") or {}), "schemas": schemas}

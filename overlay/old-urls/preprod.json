@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-04T15:55:29+00:00",
+ "generated_at": "2026-12-04T17:02:00+00:00",
  "source": "https://docs.ehealth.gov.ua/scalar-docs/<service>.json",
  "services": {
   "general-mis": {
-   "version": "9.15.6",
+   "version": "9.15.15",
    "operations": [
     [
      "public-medical-service-provider-integration-layer",
@@ -96,12 +96,12 @@
      "/api/person_requests"
     ],
     [
-     "public-medical-service-provider-integration-layer",
+     "deprecated-methods",
      "GET",
      "/api/person_requests"
     ],
     [
-     "public-medical-service-provider-integration-layer",
+     "deprecated-methods",
      "POST",
      "/api/v2/person_requests"
     ],
@@ -111,7 +111,7 @@
      "/api/person_requests/{id}/actions/approve"
     ],
     [
-     "public-medical-service-provider-integration-layer",
+     "deprecated-methods",
      "PATCH",
      "/api/v2/person_requests/{id}/actions/approve"
     ],
@@ -121,7 +121,7 @@
      "/api/person_requests/{id}/actions/reject"
     ],
     [
-     "public-medical-service-provider-integration-layer",
+     "deprecated-methods",
      "PATCH",
      "/api/v2/person_requests/{id}/actions/reject"
     ],
@@ -136,12 +136,12 @@
      "/api/person_requests/{id}/actions/sign/decoded-payload"
     ],
     [
-     "public-medical-service-provider-integration-layer",
+     "deprecated-methods",
      "PATCH",
      "/api/v2/person_requests/{id}/actions/sign"
     ],
     [
-     "public-medical-service-provider-integration-layer",
+     "deprecated-methods",
      "PATCH",
      "/api/v2/person_requests/{id}/actions/sign/decoded-payload"
     ],
@@ -151,7 +151,7 @@
      "/api/person_requests/{id}"
     ],
     [
-     "public-medical-service-provider-integration-layer",
+     "deprecated-methods",
      "GET",
      "/api/v2/person_requests/{id}"
     ],
@@ -276,12 +276,12 @@
      "/api/mis/employee_requests/{id}"
     ],
     [
-     "public-medical-service-provider-integration-layer",
+     "deprecated-methods",
      "GET",
      "/api/persons"
     ],
     [
-     "public-medical-service-provider-integration-layer",
+     "deprecated-methods",
      "GET",
      "/api/persons/{id}/personal_data"
     ],
@@ -374,6 +374,21 @@
      "public-medical-service-provider-integration-layer",
      "PATCH",
      "/api/persons/{id}/verification/decoded-payload"
+    ],
+    [
+     "public-medical-service-provider-integration-layer",
+     "GET",
+     "/api/persons/{id}/markers"
+    ],
+    [
+     "public-medical-service-provider-integration-layer",
+     "PATCH",
+     "/api/persons/{id}/markers"
+    ],
+    [
+     "public-medical-service-provider-integration-layer",
+     "PATCH",
+     "/api/persons/{id}/markers/decoded-payload"
     ],
     [
      "public-medical-service-provider-integration-layer",
@@ -1422,6 +1437,31 @@
     ],
     [
      "public-medical-service-provider-integration-layer",
+     "GET",
+     "/api/v2/declarations"
+    ],
+    [
+     "public-medical-service-provider-integration-layer",
+     "GET",
+     "/api/v2/declarations/{id}"
+    ],
+    [
+     "public-medical-service-provider-integration-layer",
+     "GET",
+     "/api/employees/{employee_id}/short"
+    ],
+    [
+     "public-medical-service-provider-integration-layer",
+     "GET",
+     "/api/v2/persons/{id}/declaration"
+    ],
+    [
+     "public-reimbursement",
+     "GET",
+     "/api/pharmacy/medication_requests"
+    ],
+    [
+     "public-medical-service-provider-integration-layer",
      "POST",
      "/api/connections"
     ],
@@ -1436,34 +1476,9 @@
      "/api/persons/{person_id}/medication_requests/{medication_requests_id}/price_catalog_link"
     ],
     [
-     "public-reimbursement",
-     "GET",
-     "/api/pharmacy/medication_requests"
-    ],
-    [
-     "public-medical-service-provider-integration-layer",
-     "GET",
-     "/api/employees/{employee_id}/short"
-    ],
-    [
      "public-medical-service-provider-integration-layer",
      "POST",
      "/api/persons/{id}/confidant_person_relationship_requests/update"
-    ],
-    [
-     "public-medical-service-provider-integration-layer",
-     "GET",
-     "/api/v2/declarations"
-    ],
-    [
-     "public-medical-service-provider-integration-layer",
-     "GET",
-     "/api/v2/declarations/{id}"
-    ],
-    [
-     "public-medical-service-provider-integration-layer",
-     "GET",
-     "/api/v2/persons/{id}/declaration"
     ]
    ],
    "schemas": [
@@ -1518,6 +1533,7 @@
     "Justification_Response",
     "Person_Verification_Details",
     "Minfin_Validation_Details",
+    "Person_Markers",
     "PersonVerification",
     "Merge_Candidates",
     "Merge_Candidate",
@@ -1652,7 +1668,6 @@
     "Address",
     "Address_v2",
     "Address_v3",
-    "Address_v4",
     "InstitutionalAddress",
     "Phone",
     "Email",
@@ -1954,6 +1969,13 @@
     "crud_care_team_status_change_patch_response",
     "crud_care_team_participant_patch",
     "crud_care_team_participant_post_response",
+    "Response___Error",
+    "Declaration_Details_V2",
+    "Party_Response_short",
+    "Employee_details_short_Response",
+    "Institutional_Division_post",
+    "nhs_declaration_list_Public_V2",
+    "RelationshipDocument_with_record_type",
     "Address_DecodedPayload",
     "Archive_DecodedPayload",
     "Authentication_Method_DecodedPayload",
@@ -2030,17 +2052,13 @@
     "blocked_by_legal_entity_short_DecodedPayload",
     "medical_programs_list_DecodedPayload",
     "workinghours_DecodedPayload",
-    "Employee_details_short_Response",
-    "Party_Response_short",
+    "Confidant_Person_Relationship_Full_Masked",
     "Update_Confidant_Person_request",
-    "Response___Error",
-    "Declaration_Details_V2",
-    "nhs_declaration_list_Public_V2",
     "medical_programs"
    ]
   },
   "medical-events": {
-   "version": "9.15.4",
+   "version": "9.15.15",
    "operations": [
     [
      "medical-events",
@@ -2551,11 +2569,6 @@
      "medical-events",
      "GET",
      "/api/patients/{patient_id}/compositions/{id}/service_requests/{service_request_id}"
-    ],
-    [
-     "medical-events",
-     "GET",
-     "/api/patients/{patient_id}/compositions/{id}/compositions/{composition_id}"
     ],
     [
      "medical-events",
@@ -3235,6 +3248,10 @@
     "Extension",
     "Diagnostic_Report_Base_Request_Cancel",
     "Diagnostic_Report_EncounterPCG_Request_Cancel",
+    "Observation_Request_ASIA",
+    "Observation_Request_Bartel",
+    "Submit_DR_Package_ASIA",
+    "Submit_DR_Package_Bartel",
     "Allergy_Intolerance_Request_DecodedPayload",
     "Cancel_Encounter_DecodedPayload",
     "Care_Plan_Create_DecodedPayload",
@@ -3299,7 +3316,7 @@
    ]
   },
   "ehealth-pis": {
-   "version": "9.11.0.3 v.2",
+   "version": "9.15.15",
    "operations": [
     [
      "public-patient-information-system",
@@ -3550,6 +3567,21 @@
      "public-patient-information-system",
      "GET",
      "/api/v2/dictionaries"
+    ],
+    [
+     "public-patient-information-system",
+     "GET",
+     "/api/pis/minfin_validations_details"
+    ],
+    [
+     "public-patient-information-system",
+     "GET",
+     "/api/pis/person/markers"
+    ],
+    [
+     "public-patient-information-system",
+     "GET",
+     "/api/pis/person/markers/history"
     ]
    ],
    "schemas": [
@@ -3684,11 +3716,14 @@
     "Dictionary_v2",
     "Events",
     "Get_events",
-    "Event_properties"
+    "Event_properties",
+    "Minfin_Validation_Details",
+    "Person_Markers",
+    "Person_Markers_History"
    ]
   },
   "ehealth-trusted-pis": {
-   "version": "9.11.0 v.1",
+   "version": "9.14.0 v.1",
    "operations": [
     [
      "public-patient-information-system",

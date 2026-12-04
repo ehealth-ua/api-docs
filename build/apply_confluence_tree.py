@@ -133,9 +133,17 @@ def tree(site, overlay_path):
                     if best[1] and best[0] >= 1.0:
                         dest, how = new_tag_of[best[1]], f"title matches op {best[1][1]} {best[1][2]}"
                 placed.append((sec, title, dest, how))
+            # boilerplate that only repeats the entity name ("There are public methods presented to work with X data.")
+            pre = BOILERPLATE.sub("", pre)
+            # no link / title match: the entity that received most of this old tag's operations
+            dominant = collections.Counter(new_tag_of.get((s, m, p)) for s, m, p, _ in ops_by_old_tag[tname])
+            dominant.pop(None, None)
+            dominant = dominant.most_common(1)[0][0] if dominant else None
+            placed = [(sec, title, dest or dominant, how or ("most operations of the old tag" if dominant else None))
+                      for sec, title, dest, how in placed]
             if pre.strip():
-                first = next((d for _, _, d, _ in placed if d), None)
-                placed.insert(0, (pre, "(text before the first section)", first, "follows the first section" if first else None))
+                first = next((d for _, _, d, _ in placed if d), None) or dominant
+                placed.insert(0, (pre, "(text before the first section)", first, "follows the first section / most operations" if first else None))
             for sec, title, dest, how in placed:
                 if dest:
                     new_desc[dest].append(sec.strip())
@@ -239,6 +247,9 @@ def relink(site):
     html = re.sub(r'/assets/confluence-tree-redirects\.js(\?v=[0-9a-f]+)?"',
                   '/assets/confluence-tree-redirects.js?v=' + hashlib.sha1(js.encode()).hexdigest()[:10] + '"', open(idx, encoding="utf-8").read())
     open(idx, "w", encoding="utf-8").write(html)
+
+
+BOILERPLATE = re.compile(r"(?m)^There are public methods presented to work with [^\n]*\.\s*$\n?")
 
 
 CONSUMER = {"ehealth-pis": "PIS", "ehealth-trusted-pis": "TRUSTED PIS", "general-mis": "MIS", "medical-events": "Medical Events"}
