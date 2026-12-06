@@ -1,13 +1,16 @@
 <!-- Merged-document overview (info.description), used by build/merge_services.py.
      {{version:<service>}} = that service's info.version; {{environment}} = from the service descriptions;
      {{server:<service>}} = that service's host for this environment (overlay/service-servers.json).
-     A no-break space keeps the Version header and values on one line. -->
+     A no-break space keeps the version values on one line. -->
 ## Overview
 
+Environment: **{{environment}}**
+
 eHealth API is the API of the Ukrainian Health Services government institution back-end.
+
 This document combines four API specifications:
 
-| Service | Version ({{environment}}) | What it covers |
+| Service | Version | What it covers |
 |---|---|---|
 | General MIS | {{version:general-mis}} | Master Patient Index (MPI); registries of medical institutions and doctors; Partnership Relation Management (PRM) — business relations between these three entities |
 | Medical Events | {{version:medical-events}} | Patients' medical data |
