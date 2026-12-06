@@ -1,12 +1,45 @@
 {
- "_comment": "Own hosts of a service's methods by environment (key = that environment's document server), applied as operation-level `servers` by build/merge_services.py. `api` = every method of the service; `auth` = the sign-in / sign-up pages in `auth_paths` (GET). A service or environment without an entry keeps the document server. Trusted PIS: not set yet.",
+ "_comment": "Own hosts of a service's methods by environment (key = that environment's document server), applied as operation-level `servers` by build/merge_services.py. `api` = every method of the service; `auth` = the sign-in / sign-up pages in `auth_paths` (GET). A service or environment without an entry keeps the document server.",
  "ehealth-pis": {
-  "auth_paths": ["/sign-in", "/sign-up", "/confidant/sign-in", "/confidant/sign-up"],
+  "auth_paths": [
+   "/sign-in",
+   "/sign-up",
+   "/confidant/sign-in",
+   "/confidant/sign-up"
+  ],
   "hosts": {
-   "https://api.ehealth.gov.ua":         {"api": "https://pis.ehealth.gov.ua",         "auth": "https://pis-auth.ehealth.gov.ua"},
-   "https://api-stage.ehealth.gov.ua":   {"api": "https://pis-qa.ehealth.gov.ua",      "auth": "https://pis-auth-qa.ehealth.gov.ua"},
-   "https://api-preprod.ehealth.gov.ua": {"api": "https://pis-preprod.ehealth.gov.ua", "auth": "https://pis-auth-preprod.ehealth.gov.ua"},
-   "https://api-demo.ehealth.gov.ua":    {"api": "https://pis-demo.ehealth.gov.ua",    "auth": "https://pis-auth-demo.ehealth.gov.ua"}
+   "https://api.ehealth.gov.ua": {
+    "api": "https://pis.ehealth.gov.ua",
+    "auth": "https://pis-auth.ehealth.gov.ua"
+   },
+   "https://api-stage.ehealth.gov.ua": {
+    "api": "https://pis-qa.ehealth.gov.ua",
+    "auth": "https://pis-auth-qa.ehealth.gov.ua"
+   },
+   "https://api-preprod.ehealth.gov.ua": {
+    "api": "https://pis-preprod.ehealth.gov.ua",
+    "auth": "https://pis-auth-preprod.ehealth.gov.ua"
+   },
+   "https://api-demo.ehealth.gov.ua": {
+    "api": "https://pis-demo.ehealth.gov.ua",
+    "auth": "https://pis-auth-demo.ehealth.gov.ua"
+   }
+  }
+ },
+ "ehealth-trusted-pis": {
+  "hosts": {
+   "https://api.ehealth.gov.ua": {
+    "api": "https://pis.ehealth.gov.ua"
+   },
+   "https://api-stage.ehealth.gov.ua": {
+    "api": "https://pis-qa.ehealth.gov.ua"
+   },
+   "https://api-preprod.ehealth.gov.ua": {
+    "api": "https://pis-preprod.ehealth.gov.ua"
+   },
+   "https://api-demo.ehealth.gov.ua": {
+    "api": "https://pis-demo.ehealth.gov.ua"
+   }
   }
  }
 }

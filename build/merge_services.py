@@ -13,7 +13,7 @@
   fork (build/suffix_keys_patch.py) drops "~<key>" wherever a URL is shown or sent, so the call is the real path, and
   reads operation- and path-level `servers`.
 * Every operation of a service listed in overlay/service-servers.json gets that service's host for this environment
-  as operation-level `servers`: eHealth PIS -> pis[-env] (API), its sign-in / sign-up pages -> pis-auth[-env].
+  as operation-level `servers`: eHealth PIS and Trusted PIS -> pis[-env] (API), PIS sign-in / sign-up pages -> pis-auth[-env].
 * components.schemas with the same name and different content (Response_OK, Response_Error, …) are renamed for every
   service but the first that has them: <Name>__<key>, with all $refs of that service rewritten. Identical ones are shared.
 * Every operation of a service in SUMMARY_PREFIX gets that prefix in its summary ("PIS. Get events list"), if it
