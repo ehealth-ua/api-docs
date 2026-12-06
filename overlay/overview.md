@@ -10,12 +10,12 @@ eHealth API is the API of the Ukrainian Health Services government institution b
 
 This document combines four API specifications:
 
-| Service | Version | What it covers |
-|---|---|---|
-| General MIS | {{version:general-mis}} | Master Patient Index (MPI); registries of medical institutions and doctors; Partnership Relation Management (PRM) — business relations between these three entities |
-| Medical Events | {{version:medical-events}} | Patients' medical data |
-| PIS | {{version:ehealth-pis}} | Patient sign-in and sign-up with OAuth flow, including by a confidant person; patient data management (person details, authentication methods, declarations, etc.) |
-| Trusted PIS | {{version:ehealth-trusted-pis}} | Patient sign-in and sign-up for trusted PIS, including by a confidant person; patient data management |
+| Service | Version |
+|---|---|
+| General MIS | {{version:general-mis}} |
+| Medical Events | {{version:medical-events}} |
+| PIS | {{version:ehealth-pis}} |
+| Trusted PIS | {{version:ehealth-trusted-pis}} |
 
 A method's name shows its service: `PIS.` — PIS, `TRUSTED PIS.` — Trusted PIS; a method without
 a prefix is MIS (General MIS or Medical Events).

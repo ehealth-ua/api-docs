@@ -6,7 +6,7 @@ Environment, so one template serves all of them.
 
 | # | Change |
 |---|---|
-| 1 | "Environment: <ENV>" once, above the table. One table of services: Service, Version, What it covers. Versions come from each service. Service names without "eHealth" |
+| 1 | "Environment: <ENV>" once, above the table. One table of services: Service, Version. Versions come from each service. Service names without "eHealth" |
 | 2 | Service of a method: `PIS.` prefix — PIS, `TRUSTED PIS.` — Trusted PIS, no prefix — MIS |
 | 3 | "Public and private methods" — from the PIS "Docs Structure"; now for the whole document, refers to the Accessibility row of the metadata table |
 | 4 | "API Conventions" — API Design Principles and the four copies of API Conventions in one section; Nebo #15 mentioned once |
