@@ -17632,7 +17632,7 @@ paths:
                             verification_reason:
                               example: "MANUAL_CREATED_BY_DOCTOR"
                               type: string
-                              description: how current relationship verification status has been set according to `PERSONS_RELATIONSHIP_VERIFICATION_STATUSES` dictionary
+                              description: how current relationship verification status has been set according to `PERSONS_RELATIONSHIP_VERIFICATION_REASONS` dictionary
                             verification_comment:
                               example: "Підтверджено на підставі свідоцтва про народження"
                               type: string
@@ -103113,7 +103113,7 @@ components:
               description: status of relationship verification according to `PERSONS_RELATIONSHIP_VERIFICATION_STATUSES` dictionary
             verification_reason:
               type: string
-              description: how current relationship verification status has been set according to `PERSONS_RELATIONSHIP_VERIFICATION_STATUSES` dictionary
+              description: how current relationship verification status has been set according to `PERSONS_RELATIONSHIP_VERIFICATION_REASONS` dictionary
             verification_comment:
               type: string
               description: Relationship verification status description set by NHS or Doctor
@@ -131221,7 +131221,7 @@ components:
               example: VERIFICATION_NEEDED
             verification_reason:
               type: string
-              description: how current relationship verification status has been set according to `PERSONS_RELATIONSHIP_VERIFICATION_STATUSES` dictionary
+              description: how current relationship verification status has been set according to `PERSONS_RELATIONSHIP_VERIFICATION_REASONS` dictionary
               example: MANUAL_CREATED_BY_DOCTOR
             verification_comment:
               type: string
