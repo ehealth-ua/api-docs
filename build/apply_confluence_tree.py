@@ -13,15 +13,16 @@ operations in Confluence page order. Deeper Confluence levels ('REST API <Entity
 fold into the entity until Scalar renders more than 3 tiers. assets/scalar-collapsible-groups.js makes the group
 headers collapsible (stock Scalar renders them as static labels).
 
-tree:     mapped operations (and variants) get their entity as only tag; unmapped ones keep their old tag in a last
-          group; paths reordered to Confluence order; every '## '/'### ' section of the old tag descriptions moves to
+tree:     mapped operations (and variants) get their entity as only tag: from overlay/confluence-tree.json, else
+          overlay/manual-placement.json, and every "<path>/decoded-payload" joins its operation. A method left outside
+          the entities FAILS the build (ALLOW_UNPLACED=1 keeps it in a last "Not in Confluence yet" group); paths reordered to Confluence order; every '## '/'### ' section of the old tag descriptions moves to
           the entity its operation links point to (majority) or, without links, to the entity of the operation whose
           summary matches the section title. Nothing is dropped. Report -> <site>/confluence-tree-report.json.
 relink:   in-doc operation links and old URLs -> the operation ids Scalar generated (variants: <main id>~<key>);
-          writes assets/confluence-tree-redirects.js (old /<service>/tag/<any>/METHOD/path -> new URL).
+          writes <site>/confluence-tree-redirects.js (old /<service>/tag/<any>/METHOD/path -> new URL).
 variants: Scalar generates the variant leaves itself (path key "<path>~<key>" -> id …/METHOD/path~key); this step titles
           them for their consumer ("PIS. …") and sorts each entity's leaves into Confluence order. The Scalar fork
-          strips "~<key>" from every shown or sent URL (build/suffix_keys_patch.py).
+          strips "~<key>" from every shown or sent URL (SCALAR_PATCHES.md, P13).
 """
 import collections
 import difflib
@@ -183,6 +184,12 @@ def tree(site, overlay_path):
                 tags.append({"name": tname, "description": f"Confluence: [{tname}]({turl})" + ("\n\n" + body if body else "")})
             tag_groups.append({"name": gname, "tags": [t for t, _ in gtags]})
         left = [t for t in old_tags if t in still_used]
+        if left and os.environ.get("ALLOW_UNPLACED") != "1":
+            # every delivery: no method may stay outside the Confluence groups
+            stray = sorted(f"{s} {m} {p}" for s, m, p, op, _ in iter_ops(doc, file_svc) if (op.get("tags") or [None])[0] in left)
+            sys.exit(f"{len(stray)} method(s) are not in any Confluence entity. Add each to overlay/confluence-tree.json "
+                     f"(Confluence export) or overlay/manual-placement.json ('<service> <METHOD> <path>': '<entity>'):\n  "
+                     + "\n  ".join(stray))
         for t in left:
             tags.append({**{k: v for k, v in old_tags[t].items() if k != "description"}, "description": "\n\n".join(kept_desc.get(t, []))})
         orphan = [s for t, secs in kept_desc.items() if t not in still_used for s in secs]
@@ -206,13 +213,6 @@ def tree(site, overlay_path):
         print(f"  {file_svc}: {len(new_tag_of)} of {len(present)} operations (incl. {n_var} variants) into {len(groups)} groups / "
               f"{sum(len(g[2]) for g in groups)} entity tags (manual {n_manual}, payload {n_payload}); unmapped kept in {left}; {len(moves)} description sections placed")
     json.dump(report, open(os.path.join(site, "confluence-tree-report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-
-    idx = os.path.join(site, "index.html")
-    html = open(idx, encoding="utf-8").read()
-    if "confluence-tree-redirects.js" not in html:
-        html = html.replace("<script src=\"/assets/scalar.standalone.js", "<script src=\"/assets/confluence-tree-redirects.js\"></script>\n    <script src=\"/assets/scalar.standalone.js", 1)
-        html = html.replace("</body>", "  <script src=\"/assets/scalar-collapsible-groups.js\"></script>\n  </body>", 1)
-        open(idx, "w", encoding="utf-8").write(html)
 
 
 def nav_ids(site, doc_name, doc, file_svc):
@@ -264,12 +264,8 @@ def relink(site):
           "var m=location.pathname.match(/^\\/([^\\/]+)\\/tag\\/([^\\/]+)\\/(GET|POST|PUT|PATCH|DELETE)(\\/.*)$/);\n"
           "if(!m||!R[m[1]])return;var id=R[m[1]][m[3]+' '+decodeURIComponent(m[4])];\n"
           "if(id&&decodeURIComponent(location.pathname)!==id)history.replaceState(null,'',id+location.search+location.hash);})();\n")
-    open(os.path.join(site, "assets", "confluence-tree-redirects.js"), "w", encoding="utf-8").write(js)
-    # /assets/ is cached long-term: version the URL by content (runs before the last prebuild, which re-hashes index.html)
-    idx = os.path.join(site, "index.html")
-    html = re.sub(r'/assets/confluence-tree-redirects\.js(\?v=[0-9a-f]+)?"',
-                  '/assets/confluence-tree-redirects.js?v=' + hashlib.sha1(js.encode()).hexdigest()[:10] + '"', open(idx, encoding="utf-8").read())
-    open(idx, "w", encoding="utf-8").write(html)
+    # served from the site root (no-cache, per environment); portal/index.html loads it before the bundle
+    open(os.path.join(site, "confluence-tree-redirects.js"), "w", encoding="utf-8").write(js)
 
 
 BOILERPLATE = re.compile(r"(?m)^There are public methods presented to work with [^\n]*\.\s*$\n?")

@@ -100,9 +100,9 @@ api-docs/
 <br/>
 
 - **`base/<service>/<env>.yaml`** — OpenAPI 3.1 сервісу.
-- **`dist/<env>/<service>.json`** — той самий документ, уже оброблений Scalar
-  (bundle, coercion, навігація); саме його вантажить `index.html`, сторінка ~2x
-  швидша. Генерується з `base/<service>/<env>.yaml`.
+- **`dist/<env>/ehealth.yaml`** — об'єднаний документ чотирьох сервісів; **`ehealth.json`** — він же,
+  уже оброблений Scalar (bundle, coercion, навігація); саме його вантажить `index.html`, сторінка ~2x
+  швидша. Обидва генерує `build/regen_dist.sh` з `base/` і `overlay/`.
 - **`scalar.standalone.js`** підключається як
   `?v=<base>-ehealth-custom.<sha256:8>`: `base` — статична версія апстріму, з якої
   форкнулись; хеш — від вмісту файлу, міняється на кожен реальний білд і б'є кеш
@@ -167,8 +167,8 @@ build/regen_dist.sh            # усі середовища
 build/regen_dist.sh preprod    # лише одне (prod | preprod | stage | demo)
 ```
 
-Скрипт для кожного середовища збирає site-root (`build/assemble_site.sh`), запускає
-`prebuild.mjs` і копіює `scalar-docs/*.json` та `manifest.json` у `dist/<env>/`.
+Скрипт для кожного середовища зводить чотири сервіси в один документ (див. [Об'єднаний документ](#обєднаний-документ)),
+запускає `prebuild.mjs` і копіює результат у `dist/<env>/`.
 Перевірити, що `dist/` не застарів (те саме, що робить CI):
 
 ```bash
@@ -181,27 +181,33 @@ CI на кожен PR перевіряє, що `dist/` відповідає `bas
 
 ## Об'єднаний документ
 
-Усі перетворення та що перевіряти після оновлення специфікацій: [docs/merged-build.md](docs/merged-build.md).
+Сайт показує **один документ** на середовище (`dist/<env>/ehealth.yaml` + `ehealth.json`), зібраний із чотирьох
+специфікацій сервісів у `base/`. Вендор і далі постачає сервіси окремо, тому `build/regen_dist.sh` на кожній
+поставці заново зводить їх в один документ:
 
-## Перехід на об'єднаний документ: старі посилання
+| Скрипт | Що робить | Дані |
+|---|---|---|
+| `build/apply_confluence_links.py` | таблиця метаданих у кожному методі: ESOZ API ID (посилання на Confluence), Scope, Auth, Accessibility | `overlay/confluence-links.json`, `overlay/auth.json` |
+| `build/merge_services.py` | один документ; однакові METHOD + path різних сервісів — `<path>~pis` / `<path>~tpis`; назви `PIS.` / `TRUSTED PIS.`; сервери PIS; розділ Overview | `overlay/overview.md`, `overlay/service-servers.json` |
+| `build/apply_confluence_tree.py` | бокове меню за Confluence: категорія → сутність → методи; посилання всередині документа | `overlay/confluence-tree.json`, `overlay/manual-placement.json` |
+| `build/yaml_io.py` | спільний запис YAML для скриптів вище | — |
+| `build/merged_inputs.py` | контрольні суми входів (`dist/<env>/inputs.sha256`): CI падає, якщо `base/` чи `overlay/` змінено без `regen_dist.sh` | — |
 
-Зараз адреси мають вигляд `/<service>/tag/<tag>/<METHOD><path>`. В об'єднаному документі
-вони стають `/tag/<ENT-тег>/<METHOD><path>[~pis|~tpis]`. Щоб старі посилання (Confluence,
-листи, закладки) не зламались, nginx віддає 301 на нову адресу.
+Один раз зроблене й уже лежить у репозиторії: `portal/index.html` (один документ), патч Scalar P13 і групи меню P14
+(`SCALAR_PATCHES.md`), `portal/old-links/<env>.map` (301 зі старих адрес `/<service>/...`, підключає `portal/nginx.conf`).
 
-- `overlay/old-urls/<env>.json` — знімок старих адрес кожного середовища (`gen_old_links_map.py snapshot`).
-  Його не перегенеровують після переходу: старих JSON на prod більше не буде.
-- `build/assemble_confluence_site.sh` кладе в корінь сайту `old-links.map`
-  (`gen_old_links_map.py map`); збірка падає, якщо стара операція не має нової адреси.
-- `portal/nginx.merged.conf` підключає `old-links.map` і замінює `portal/nginx.conf`.
+### Чекліст кожної поставки (нові або змінені методи)
 
-Чекліст деплою об'єднаного документа:
+1. Покласти специфікацію сервісу в `base/<service>/<env>.yaml`, версію — в `overlay/<service>/meta.yaml`.
+2. `build/regen_dist.sh <env>`.
+3. **Кожен метод має потрапити в сутність Confluence.** Якщо якийсь метод не знайшов сутності, збірка
+   падає і друкує список таких методів. Для кожного:
+   - є сторінка в Confluence — додати метод у `overlay/confluence-tree.json` (і `confluence-links.json`);
+   - сторінки ще немає — додати рядок `"<service> <METHOD> <path>": "<сутність>"` в `overlay/manual-placement.json`
+     (сутність — назва з бокового меню, напр. `"Person [ENT-050]"`).
+   `<path>/decoded-payload` окремо додавати не треба: він іде за своїм методом.
+   Не залишати методи поза групами Confluence (`ALLOW_UNPLACED=1` — лише для локальної перевірки).
+4. Переглянути в прев'ю, що нові методи стоять у правильній сутності, а не лише «десь».
+5. `build/assemble_site.sh <env> /tmp/site` — перевірка, що `dist/` не застарів (те саме робить CI).
 
-1. Перед переходом кожного середовища оновити його знімок з живої документації:
-   `curl -s -o <dir>/prod-<service>.json https://<docs-host>/scalar-docs/<service>.json`
-   для чотирьох сервісів (`docs.` / `docs-preprod.` / `docs-stage.` / `docs-demo.ehealth.gov.ua`), потім
-   `build/gen_old_links_map.py snapshot <dir> > overlay/old-urls/<env>.json`.
-2. Зібрати сайт (`build/assemble_confluence_site.sh <env> <out>`) і перевірити, що є `<out>/old-links.map`.
-3. Підставити `portal/nginx.merged.conf` замість `portal/nginx.conf`, `nginx -t`, reload.
-4. Після кожного деплою: reload nginx (мапа читається лише при старті/reload).
-5. Перевірити: `build/check_old_links.py https://<docs-host> overlay/old-urls/<env>.json` — має бути 0 bad.
+Рішення щодо розділу Overview: [docs/overview-decisions.md](docs/overview-decisions.md).

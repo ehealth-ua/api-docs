@@ -10,7 +10,7 @@
   service in SERVICES owns the operation, every other one becomes its OWN path item with a suffixed key:
       /oauth/tokens~pis:  {post: <whole PIS operation>, servers?: [...], parameters?: [...]}
   variant key = short service name (pis, tpis, ...). Valid OpenAPI; each service's operation stays complete. The Scalar
-  fork (build/suffix_keys_patch.py) drops "~<key>" wherever a URL is shown or sent, so the call is the real path, and
+  fork (SCALAR_PATCHES.md, P13) drops "~<key>" wherever a URL is shown or sent, so the call is the real path, and
   reads operation- and path-level `servers`.
 * Every operation of a service listed in overlay/service-servers.json gets that service's host for this environment
   as operation-level `servers`: eHealth PIS and Trusted PIS -> pis[-env] (API), PIS sign-in / sign-up pages -> pis-auth[-env].

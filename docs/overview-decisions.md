@@ -13,6 +13,6 @@ Environment, so one template serves all of them.
 | 5 | "Access to medical data" — Medical Events access text (scopes, ABAC, approvals, forbidden groups) and "About ABAC" / "About Forbidden Groups filtration" in one list; ABAC, approvals, forbidden groups marked "Medical Events" |
 | 6 | "Medical Events: asynchronous POST methods" — from the Medical Events list |
 | 7 | "MIS: context switching for end users" — from General MIS |
-| 8 | Removed: per-service Version / Environment lines, links between the old documents, "Read more about eHealth API Manifest", the PIS hosts table (PIS methods now carry their own server, see `docs/merged-build.md` 5a), the Access policy image (external image host), old tag sentences "There are public methods presented to work with …" |
+| 8 | Removed: per-service Version / Environment lines, links between the old documents, "Read more about eHealth API Manifest", the PIS hosts table (PIS methods now carry their own server, `overlay/service-servers.json`), the Access policy image (external image host), old tag sentences "There are public methods presented to work with …" |
 | 9 | Fixed: typos ("dataverifi", "limitate", "recieved", "specifinig", Cyrillic letter in "Based"); ABAC example path `/api/patients/...`; link to Get roles |
 | 10 | Old intro links (`/<service>/description/...`, `/description/<service>`) redirect to the matching Overview subsection |
