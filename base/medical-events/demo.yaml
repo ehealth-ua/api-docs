@@ -96867,6 +96867,10 @@ components:
                                         properties:
                                           code:
                                             type: string
+                                            example: observation
+                                            enum:
+                                              - observation
+                                              - condition
     Condition_Response:
       type: object
       required:
@@ -97062,6 +97066,9 @@ components:
                                           code:
                                             type: string
                                             example: observation
+                                            enum:
+                                              - observation
+                                              - condition
     Observation:
       type: object
       properties: {}
