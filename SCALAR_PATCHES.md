@@ -14,7 +14,7 @@ rebase-oriented ledger** of the patches carried by `assets/scalar.standalone.js`
 
 | | |
 |---|---|
-| Cache-bust tag (`<script src="…/scalar.standalone.js?v=…">`) | `1.63.0-ehealth-custom.9e7daf33` — see [Bundle cache-bust tag](#bundle-cache-bust-tag) |
+| Cache-bust tag (`<script src="…/scalar.standalone.js?v=…">`) | `1.63.0-ehealth-custom.d0f25f99` — see [Bundle cache-bust tag](#bundle-cache-bust-tag) |
 | Upstream base | `scalar/scalar` `main` @ `46802789` (2026-07-29), i.e. between `@scalar/api-reference` 1.63.0 (2026-07-20) and 1.64.0 |
 | Upstream latest at last review | `1.76.0` (2026-10-23) — reviewed 2026-10-25, **not adopted** (see [Upstream review log](#upstream-review-log)) |
 | Bundle format | UMD `dist/browser/standalone.js`, self-contained (`grep -c 'chunks/'` must be `0`) |
@@ -54,6 +54,8 @@ rebase past it); `local` = ours alone, must be re-applied/ported.
 | P10 | "Expand all / Collapse all" attributes button in the request-body header | local | bundle | UX feature |
 | P11 | "Expand all / Collapse all" button in the Responses section | local | bundle | UX feature |
 | P12 | Persistent attribute "Example" display: plain fields as pills, object/array examples keep the popup | local | page asset (CSS/JS, **no bundle edit**) | UX |
+| P13 | Service variants `<path>~<key>`: suffix hidden in every shown/sent URL; client honours path-level and operation `servers` | local | bundle + spec | feature |
+| P14 | Collapsible sidebar group headers (`x-tagGroups`) | local | page asset (JS, **no bundle edit**) | UX |
 
 ### P1 + P2 — multi-group `oneOf` (backport)
 - **Upstream:** scalar/scalar#9727 → PR #9732, merged 2026-07-27. Contained in our base `46802789`.
@@ -173,6 +175,15 @@ rebase past it); `local` = ours alone, must be re-applied/ported.
 - **Prebuild:** no effect on `scalar-docs/*.json`; only `manifest.json` (`page_sha256`) changes.
 - **History:** trialled as 9 selectable `?exstyle=` styles (api-docs#56, :8095 review); the "pillfields" variant was chosen and everything else removed.
 - **Upstream candidate:** a `showSchemaExamples: 'inline' | 'popup'` style option would be a small upstream PR.
+
+### P13 — service variants `<path>~<key>` (merged document)
+- **Why:** the merged document keeps an operation that several services expose on the same METHOD + path as its own path item, keyed `<path>~pis` / `<path>~tpis` (valid OpenAPI). The suffix must never reach the reader or the wire.
+- **Bundle edits (minified output, 9 anchors):** `.replace(/~[\w-]+$/,``)` on the path passed to the operation header, code samples and "Test Request" label (2x); on the tag-card endpoint list; on the client address bar, Send label (2x), send and copy-URL request builder and the client code snippet. Client server list: operation `servers` -> path-item `servers` -> document `servers` (`servers:l.servers??c.servers`); selected-server fallback: first listed server when the document's selection is not in the operation's list (`??r[0]??null`).
+- **Spec side:** `build/merge_services.py` writes the `~<key>` path items and the per-operation `servers` (PIS hosts).
+- **Rebase notes:** search the new bundle for the same call sites (`path:e.path`, `modelValue:e.path`, ` request to `); every one that shows or sends a path needs the strip. Check `/oauth/tokens~pis`: header, curl sample and client URL show `/oauth/tokens` on the PIS host.
+
+### P14 — collapsible sidebar groups (NOT in the bundle)
+- `portal/assets/scalar-collapsible-groups.js`, loaded after the bundle in `portal/index.html`: stock Scalar renders `x-tagGroups` headers (Confluence categories) as static labels; the script makes them toggle their entities. DOM dependency: sidebar group header elements; if upstream renames them the groups simply stay expanded.
 
 ## Spec-side & tooling dependencies (what a bundle swap can break)
 

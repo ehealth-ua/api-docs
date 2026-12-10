@@ -7,7 +7,8 @@
 # of one service moves only that service's time; the other services keep theirs.
 #
 # A service's time is the time of the last merge into main
-# that changed its files (base/<service>/<env>.yaml or overlay/<service>/).
+# that changed its files (base/<service>/<env>.yaml or overlay/<service>/); the merged
+# document (slug "ehealth", one per environment) takes the time of dist/<env>/.
 # Nothing is stored between deploys: it is read from git history, so the
 # checkout must be full (actions/checkout with fetch-depth: 0).
 #
@@ -43,9 +44,10 @@ def fmt(ts: int) -> str:
     return datetime.fromtimestamp(ts, TZ).strftime("%-d %b %Y %H:%M %Z")
 
 def git_time(service: str):
+    # the merged document ("ehealth") changes with any of its services: its time is that of dist/<env>/
+    paths = [f"dist/{env}"] if service == "ehealth" else [f"base/{service}/{env}.yaml", f"overlay/{service}"]
     out = subprocess.run(
-        ["git", "log", "-1", "--first-parent", "--format=%ct", "--",
-         f"base/{service}/{env}.yaml", f"overlay/{service}"],
+        ["git", "log", "-1", "--first-parent", "--format=%ct", "--", *paths],
         capture_output=True, text=True,
     ).stdout.strip()
     return int(out) if out else None

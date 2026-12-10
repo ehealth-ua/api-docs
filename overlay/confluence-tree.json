@@ -1,0 +1,2739 @@
+{
+ "generated_at": "2026-11-27T12:18:38+00:00",
+ "state_updated_at": "2026-11-27T10:30:15.835Z",
+ "mapping_built_at": "2026-11-26T15:28:42+00:00",
+ "levels": "group = Confluence category, tag = entity, operation = endpoint page (deeper levels flattened)",
+ "groups": [
+  {
+   "name": "General: entities",
+   "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/19688783936",
+   "tags": [
+    {
+     "name": "Addresses [ENT-001]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17478385870",
+     "ops": [
+      {
+       "op": "general-mis GET /api/uaddresses/districts",
+       "page_id": "17570430977",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/uaddresses/regions/290f1ee-6c54-4b01-90e6-d701748f0851/districts",
+       "page_id": "17570234376",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/uaddresses/districts/290f1ee-6c54-4b01-90e6-d701748f0851/settlements",
+       "page_id": "17570693121",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/uaddresses/regions",
+       "page_id": "17570234387",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/uaddresses/settlements",
+       "page_id": "17570562054",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/uaddresses/settlements/{id}",
+       "page_id": "17570660364",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/uaddresses/streets",
+       "page_id": "17570758657",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/uaddresses/districts/290f1ee-6c54-4b01-90e6-d701748f0851/settlements",
+       "page_id": "20270518067",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/uaddresses/streets",
+       "page_id": "20272906723",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/uaddresses/districts",
+       "page_id": "20270518040",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/uaddresses/regions/290f1ee-6c54-4b01-90e6-d701748f0851/districts",
+       "page_id": "20272906777",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/bulk/contract_divisions",
+       "page_id": "20270518094",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Device Definition [ENT-018]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18860507143",
+     "ops": [
+      {
+       "op": "general-mis GET /api/device_definitions",
+       "page_id": "19071926398",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v2/device_definitions",
+       "page_id": "20083542933",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v2/device_definitions/{id}",
+       "page_id": "20084097025",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Event [ENT-029]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17481138211",
+     "ops": [
+      {
+       "op": "general-mis GET /api/events/{id}",
+       "page_id": "17570300032",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/events/",
+       "page_id": "17570759000",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/events/",
+       "page_id": "20272906696",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/events/{id}",
+       "page_id": "20272906669",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Forbidden Group [ENT-030]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17478942753",
+     "ops": [
+      {
+       "op": "general-mis GET /api/forbidden_groups",
+       "page_id": "17570890078",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/forbidden_groups/{id}",
+       "page_id": "17570103603",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Medical Program [ENT-037]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17359700030",
+     "ops": [
+      {
+       "op": "general-mis GET /api/medical_programs",
+       "page_id": "17570431118",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/medical_programs/id",
+       "page_id": "17570103419",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Medical Program Participant [ENT-038]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18860507155",
+     "ops": [
+      {
+       "op": "general-mis GET /api/program_services",
+       "page_id": "17570693306",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/program_services/id",
+       "page_id": "17570594933",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Medication [ENT-040]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17480843392",
+     "ops": [
+      {
+       "op": "general-mis GET /api/v2/drugs",
+       "page_id": "17359569048",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v3/drugs",
+       "page_id": "18972147756",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Rule Engine Rule [ENT-060]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17358979208",
+     "ops": [
+      {
+       "op": "medical-events GET /api/rule_engine_rules",
+       "page_id": "17570136271",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/rule_engine_rules/{id}",
+       "page_id": "17570234493",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Service [ENT-061]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17484120080",
+     "ops": [
+      {
+       "op": "general-mis GET /api/services",
+       "page_id": "17359732778",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "System Configuration [ENT-064]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17479762060",
+     "ops": [
+      {
+       "op": "general-mis GET /api/configurations/metadata",
+       "page_id": "19132710928",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/devices_configurations",
+       "page_id": "19132809231",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/device_parameters_configurations",
+       "page_id": "19132809254",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/dictionaries_configurations",
+       "page_id": "19132710951",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/observation_configurations",
+       "page_id": "19132710971",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "System Dictionary [ENT-065]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17483006257",
+     "ops": [
+      {
+       "op": "general-mis GET /api/dictionaries",
+       "page_id": "17570889877",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v2/dictionaries",
+       "page_id": "19140149302",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/v2/dictionaries",
+       "page_id": "19541983233",
+       "flattened_levels": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Authorization: entities",
+   "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/19688947735",
+   "tags": [
+    {
+     "name": "Approval Аpp [ENT-004]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18500190303",
+     "ops": [
+      {
+       "op": "general-mis POST /oauth/apps/authorize",
+       "page_id": "20272906642",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/apps",
+       "page_id": "18500190320",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/apps/{id}",
+       "page_id": "18681987073",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis DELETE /api/pis/apps/{id}",
+       "page_id": "18500190340",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Client [ENT-007]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18831213200",
+     "ops": [
+      {
+       "op": "general-mis GET /api/clients",
+       "page_id": "17571381320",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/clients/{id}",
+       "page_id": "17571708960",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Connection [ENT-011]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18832949290",
+     "ops": [
+      {
+       "op": "general-mis GET /api/clients/{id}/connections",
+       "page_id": "17571381331",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/clients/{id}/connections/{connection_id}",
+       "page_id": "17571610696",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/clients/{id}/connections/{connection_id}",
+       "page_id": "17571676232",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/clients/{id}/connections/{connection_id}/actions/refresh_secret",
+       "page_id": "17571446869",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis DELETE /api/clients/{id}/connections/{connection_id}",
+       "page_id": "17571250278",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/connections",
+       "page_id": "20283752477",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "User [ENT-067]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17478910190",
+     "ops": [
+      {
+       "op": "general-mis GET /oauth/nonce",
+       "page_id": "17571315797",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/uaddresses/settlements",
+       "page_id": "20272906750",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/uaddresses/regions",
+       "page_id": "20270518013",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /admin/clients/{id}/refresh_secret",
+       "page_id": "17571381309",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-trusted-pis POST /oauth/nonce",
+       "page_id": "19170459650",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "User Authentication [ENT-068]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17478451435",
+     "ops": [
+      {
+       "op": "general-mis GET /sign-in",
+       "page_id": "17571446858",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /oauth/tokens",
+       "page_id": "17571807257",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-trusted-pis POST /api/pis/sign-up",
+       "page_id": "18437603412",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-trusted-pis POST /api/pis/sign-in",
+       "page_id": "19160104962",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-trusted-pis POST /oauth/tokens",
+       "page_id": "19164463222",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /confidant/sign-in",
+       "page_id": "18448711814",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /confidant/sign-up",
+       "page_id": "19652575233",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-trusted-pis POST /api/pis/confidant/sign-up",
+       "page_id": "19652575233",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-trusted-pis POST /api/pis/confidant/sign-in",
+       "page_id": "19094274049",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /sign-in",
+       "page_id": "18449301577",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis POST /auth/logout",
+       "page_id": "20270517986",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-trusted-pis POST /api/sms_verifications",
+       "page_id": "19164463183",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/sms_verifications",
+       "page_id": "18448678993",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /sign-up",
+       "page_id": "18448875573",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis POST /oauth/nonce",
+       "page_id": "20270517931",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis POST /oauth/tokens",
+       "page_id": "18448679027",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-trusted-pis POST /auth/logout",
+       "page_id": "19164463244",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "User Role [ENT-069]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17566892145",
+     "ops": [
+      {
+       "op": "general-mis GET /admin/roles",
+       "page_id": "17571348550",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /admin/roles/{id}",
+       "page_id": "17571840029",
+       "flattened_levels": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Administrative info: entities",
+   "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/19688914988",
+   "tags": [
+    {
+     "name": "Contract [ENT-012]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18833473537",
+     "ops": [
+      {
+       "op": "general-mis POST /api/contract_requests/{contract_type}",
+       "page_id": "17569447975",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/contract_requests/{contract_type}/{id}",
+       "page_id": "17569447986",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/contracts/{contract_type}/",
+       "page_id": "17569644549",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/contracts/{contract_type}/{id}",
+       "page_id": "17569153045",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/contracts/{contract_type}/{id}/printout_content",
+       "page_id": "17568923680",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/contract_requests/{contract_type}/{id}",
+       "page_id": "17568923702",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/contract_requests/{contract_type}/",
+       "page_id": "17569185823",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/contract_requests/{contract_type}/{id}/actions/approve_msp",
+       "page_id": "17569087548",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/contract_requests/{contract_type}/{id}/actions/terminate",
+       "page_id": "17569742899",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/contract_requests/{contract_type}/{id}/printout_content",
+       "page_id": "17569021981",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/contract_requests/{contract_type}/{id}/actions/sign_msp",
+       "page_id": "17569546253",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Division [ENT-022]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18832949363",
+     "ops": [
+      {
+       "op": "general-mis GET /api/divisions",
+       "page_id": "17570889841",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/divisions/{id}",
+       "page_id": "17570136296",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/divisions",
+       "page_id": "17570431096",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/divisions/{id}/actions/deactivate",
+       "page_id": "17570922579",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/divisions/{id}/actions/activate",
+       "page_id": "17570693263",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /reports/stats/divisions",
+       "page_id": "17570431107",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/divisions/{id}",
+       "page_id": "17570824251",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/institutional/divisions",
+       "page_id": "19789447169",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/institutional/divisions/{id}",
+       "page_id": "19789611009",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/bulk/divisions",
+       "page_id": "18693521672",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Employee [ENT-023]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18833473561",
+     "ops": [
+      {
+       "op": "general-mis GET /api/employees",
+       "page_id": "17570660527",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/employees/{employee_id}",
+       "page_id": "17570889888",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/employees/{id}/actions/deactivate",
+       "page_id": "17570594960",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/bulk/employees",
+       "page_id": "18695225381",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/employees/{employee_id}/short",
+       "page_id": "19738558465",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/stats/employees/{id}",
+       "page_id": "17570889922",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/stats/employees",
+       "page_id": "17570103491",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Employee Request [ENT-024]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18833473585",
+     "ops": [
+      {
+       "op": "general-mis POST /api/v2/employee_requests",
+       "page_id": "17570365551",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/employee_requests",
+       "page_id": "17570693329",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/employee_requests/{id}",
+       "page_id": "17570136347",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /employee_requests/{id}/actions/{action}",
+       "page_id": "17570529418",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/mis/employee_requests/{id}",
+       "page_id": "17570922626",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Employee Role [ENT-025]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18832326729",
+     "ops": [
+      {
+       "op": "general-mis POST /api/employee_roles",
+       "page_id": "17570791584",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/employee_roles/",
+       "page_id": "17570365562",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/employee_roles/{id}",
+       "page_id": "17570627750",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/employee_roles/{id}/actions/deactivate",
+       "page_id": "17570398336",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/bulk/employee_roles",
+       "page_id": "18695520259",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Equipment [ENT-028]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17479761953",
+     "ops": [
+      {
+       "op": "general-mis POST /api/equipment",
+       "page_id": "17571807355",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/equipment",
+       "page_id": "17571905656",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/equipment/{id}",
+       "page_id": "17571709070",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/equipment/{id}/actions/change_status",
+       "page_id": "18872959018",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/equipment/{id}/actions/change_availability_status",
+       "page_id": "18872500325",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Healthcare Service [ENT-032]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18697617440",
+     "ops": [
+      {
+       "op": "general-mis POST /api/healthcare_services",
+       "page_id": "17570136444",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/healthcare_services/{id}",
+       "page_id": "17570595089",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/healthcare_services/",
+       "page_id": "17570627852",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/healthcare_services/{id}",
+       "page_id": "17570824349",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/healthcare_services/{id}/actions/deactivate",
+       "page_id": "17570660642",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/healthcare_services/{id}/actions/activate",
+       "page_id": "17570889973",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/bulk/healthcare_services",
+       "page_id": "18695225410",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Legal Entity [ENT-035]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18698240047",
+     "ops": [
+      {
+       "op": "general-mis GET /api/v2/legal_entities",
+       "page_id": "17570824360",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v2/legal_entities/{id}",
+       "page_id": "17570562268",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PUT /api/v2/legal_entities",
+       "page_id": "17570857172",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/legal_entities/{id}/related",
+       "page_id": "17570922693",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/bulk/legal_entities",
+       "page_id": "18698862622",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PUT /api/institutional/legal_entities",
+       "page_id": "19790135297",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "License [ENT-036]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17358946428",
+     "ops": [
+      {
+       "op": "general-mis GET /api/licenses",
+       "page_id": "17570824387",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/licenses",
+       "page_id": "17570758930",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/licenses/{id}",
+       "page_id": "17570136425",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Medical Program Provision [ENT-039]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17359700039",
+     "ops": [
+      {
+       "op": "general-mis POST /api/medical_program_provision",
+       "page_id": "17570594912",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/medical_program_provision",
+       "page_id": "17570365466",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/medical_program_provision/{id}/actions/deactivate",
+       "page_id": "17570856998",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /reports/stats/medical_program_provision",
+       "page_id": "17570463814",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Party [ENT-049]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17359011963",
+     "ops": [
+      {
+       "op": "general-mis GET /api/stats/parties",
+       "page_id": "17570594982",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/parties/{id}/verification",
+       "page_id": "18546196494",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/parties/{id}/verification",
+       "page_id": "18543804740",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/bulk/parties",
+       "page_id": "18700009551",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/parties/verifications",
+       "page_id": "20406403102",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Capitation Report [ENT-071]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17478418723",
+     "ops": [
+      {
+       "op": "general-mis GET /api/capitation_reports",
+       "page_id": "17569120262",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/capitation_report_details",
+       "page_id": "17569153028",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Reimbursement Report [ENT-072]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17478385812",
+     "ops": [
+      {
+       "op": "general-mis GET /api/reimbursement_report",
+       "page_id": "17569284110",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/reimbursement_report_download",
+       "page_id": "17569447942",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Care Team [ENT-074]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18860474457",
+     "ops": [
+      {
+       "op": "general-mis POST /api/care_teams",
+       "page_id": "19736002663",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/care_teams/{id}",
+       "page_id": "19738558495",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/care_teams",
+       "page_id": "19738132489",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/care_teams/{id}",
+       "page_id": "19736297570",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/care_teams/{id}/actions/change_status",
+       "page_id": "19736313937",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Care Team Participant [ENT-076]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/19718832176",
+     "ops": [
+      {
+       "op": "general-mis POST /api/care_teams/participants",
+       "page_id": "19736297592",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/care_teams/participants/{id}/actions/change_status",
+       "page_id": "19736313966",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/care_teams/participants",
+       "page_id": "19725979117",
+       "flattened_levels": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Personal info: entities",
+   "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/19688390704",
+   "tags": [
+    {
+     "name": "Declaration [ENT-013]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18832326681",
+     "ops": [
+      {
+       "op": "general-mis GET /api/persons/{id}/declaration",
+       "page_id": "17570463825",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/declarations",
+       "page_id": "17570889788",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/declarations/{id}",
+       "page_id": "17570463836",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/bulk/declarations_limit",
+       "page_id": "18689392669",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/declarations",
+       "page_id": "18691129345",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/declarations/{id}",
+       "page_id": "18691915777",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis PATCH /api/pis/declarations/{id}/actions/terminate",
+       "page_id": "18690506972",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Declaration Request [ENT-014]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18832949315",
+     "ops": [
+      {
+       "op": "general-mis POST /api/v3/declaration_requests",
+       "page_id": "17570234464",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/v3/declaration_requests/{id}/actions/approve",
+       "page_id": "17570332759",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/v3/declaration_requests/{id}/actions/reject",
+       "page_id": "17570234475",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/v3/declaration_requests/{id}/actions/sign",
+       "page_id": "17570136258",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v3/declaration_requests/{id}",
+       "page_id": "17570529333",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v3/declaration_requests",
+       "page_id": "17570431074",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/v3/declaration_requests/{id}/actions/resend_otp",
+       "page_id": "17570103380",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis POST /api/pis/declaration_requests",
+       "page_id": "18690507015",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/declaration_requests",
+       "page_id": "18690507045",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/declaration_requests/{id}",
+       "page_id": "18691917459",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis PATCH /api/pis/declaration_requests/{id}/actions/sign",
+       "page_id": "18694963201",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis PATCH /api/pis/declaration_requests/{id}/actions/reject",
+       "page_id": "18694963290",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/declaration_requests/{id}/actions/reject",
+       "page_id": "17570660486",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/declaration_requests/{id}",
+       "page_id": "17570463865",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Person Request [ENT-055]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17358749813",
+     "ops": [
+      {
+       "op": "general-mis POST /api/v2/person_requests",
+       "page_id": "19331907630",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis POST /api/v3/person_requests",
+       "page_id": "19732529194",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis PATCH /api/v2/person_requests/{id}/actions/approve",
+       "page_id": "19392692250",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis PATCH /api/person_requests/{id}/actions/approve",
+       "page_id": "20688371736",
+       "flattened_levels": 2
+      },
+      {
+       "op": "general-mis PATCH /api/v3/person_requests/{id}/actions/approve",
+       "page_id": "19733151745",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis PATCH /api/v2/person_requests/{id}/actions/sign",
+       "page_id": "19473727498",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis PATCH /api/person_requests/{id}/actions/sign",
+       "page_id": "20213432473",
+       "flattened_levels": 2
+      },
+      {
+       "op": "general-mis PATCH /api/v3/person_requests/{id}/actions/sign",
+       "page_id": "19732037812",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis PATCH /api/v2/person_requests/{id}/actions/reject",
+       "page_id": "19732070667",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis PATCH /api/v3/person_requests/{id}/actions/reject",
+       "page_id": "19733446657",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis GET /api/person_requests",
+       "page_id": "17570693238",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v3/person_requests",
+       "page_id": "19734691841",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis POST /api/person_requests/{id}/actions/resend_otp",
+       "page_id": "17570103361",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis POST /api/pis/person_requests",
+       "page_id": "18500190360",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis PATCH /api/pis/person_requests/{id}/actions/complete",
+       "page_id": "18500190381",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/person_requests",
+       "page_id": "18500190402",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/person_requests/{id}",
+       "page_id": "18499667827",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis PATCH /api/pis/person_requests/{id}/actions/reject",
+       "page_id": "18500190423",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-trusted-pis POST /api/pis/trusted/person_requests",
+       "page_id": "19164626945",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v2/person_requests/{id}",
+       "page_id": "20364591109",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v3/person_requests/{id}",
+       "page_id": "19728892227",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Person [ENT-050]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17359437910",
+     "ops": [
+      {
+       "op": "general-mis GET /api/persons",
+       "page_id": "17570234423",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v2/persons",
+       "page_id": "19727221154",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{id}/merged_persons",
+       "page_id": "17570332697",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{id}/verification",
+       "page_id": "17570758717",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{id}/personal_data",
+       "page_id": "19734593660",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/v2/persons/{id}/personal_data",
+       "page_id": "19733774628",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/person",
+       "page_id": "18698829979",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/cabinet/persons/details",
+       "page_id": "18698829979",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/patients/{patient_id}/{medical_event_type}/{medical_event_id}/emergency_contact",
+       "page_id": "20703051879",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Person Authentication Method [ENT-051]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17359732754",
+     "ops": [
+      {
+       "op": "general-mis GET /api/persons/{id}/authentication_methods",
+       "page_id": "17570725890",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/persons/{id}/authentication_method_requests",
+       "page_id": "17570234404",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/persons/{id}/authentication_method_requests/{request_id}/actions/approve",
+       "page_id": "17570693140",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/persons/{id}/authentication_method_requests/{request_id}/actions/resend_otp",
+       "page_id": "17570824193",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis GET /api/pis/person/authentication_methods",
+       "page_id": "18681987306",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis PATCH /api/pis/authentication_methods/{id}",
+       "page_id": "18499667805",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis POST /api/pis/authentication_method_requests",
+       "page_id": "18499667763",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis POST /api/pis/authentication_method_requests/{request_id}/actions/resend_otp",
+       "page_id": "18500517889",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis PATCH /api/pis/authentication_method_requests/{request_id}/actions/approve",
+       "page_id": "18499667784",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis PATCH /api/pis/authentication_methods/{id}/actions/deactivate",
+       "page_id": "18682216526",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/verifications/{phone_number}",
+       "page_id": "17570627594",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis POST /api/verifications",
+       "page_id": "17570758684",
+       "flattened_levels": 1
+      },
+      {
+       "op": "general-mis PATCH /api/verifications/{phone_number}/actions/complete",
+       "page_id": "17570463753",
+       "flattened_levels": 1
+      }
+     ]
+    },
+    {
+     "name": "Person Confidant Relationship [ENT-052]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18448318555",
+     "ops": [
+      {
+       "op": "general-mis GET /api/persons/{id}/confidant_person_relationships",
+       "page_id": "19734135134",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{id}/confidant_person_relationship_requests",
+       "page_id": "19982614529",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{id}/confidant_person_relationship_requests/{confidant_person_relationship_request_id}",
+       "page_id": "19982745601",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/persons/{id}/confidant_person_relationship_requests",
+       "page_id": "19986350218",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/persons/{id}/confidant_person_relationship_requests/{confidant_person_relationship_request_id}/actions/approve",
+       "page_id": "19986251781",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/persons/{id}/confidant_person_relationship_requests/{confidant_person_relationship_request_id}/actions/sign",
+       "page_id": "19982778392",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/persons/{id}/confidant_person_relationship_requests/deactivate",
+       "page_id": "19984318561",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/persons/{id}/confidant_person_relationship_requests/{confidant_person_relationship_request_id}/actions/resend_otp",
+       "page_id": "19982778369",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/persons/{id}/confidant_person_relationship_requests/update",
+       "page_id": "20238204996",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Person Documents [ENT-053]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18563797160",
+     "ops": [
+      {
+       "op": "ehealth-pis POST /api/pis/documents",
+       "page_id": "18563797192",
+       "flattened_levels": 0
+      },
+      {
+       "op": "ehealth-pis PATCH /api/pis/documents/actions/complete",
+       "page_id": "18563797171",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Person Merge Request [ENT-054]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17359372339",
+     "ops": [
+      {
+       "op": "general-mis POST /api/merge_requests",
+       "page_id": "17570627605",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/merge_requests/{id}/actions/approve",
+       "page_id": "17570627616",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/merge_requests/{id}/actions/reject",
+       "page_id": "17570856962",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/merge_requests/{id}/actions/sign",
+       "page_id": "17570725901",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/merge_requests/{id}/actions/resend_otp",
+       "page_id": "17570660379",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/merge_requests",
+       "page_id": "17570693163",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/merge_requests/{id}",
+       "page_id": "17570562086",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Person Verification [ENT-056]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18700009581",
+     "ops": [
+      {
+       "op": "ehealth-pis GET /api/pis/person/verification",
+       "page_id": "18700009598",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/persons/{id}/verification",
+       "page_id": "19753336833",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/verifications",
+       "page_id": "19753795585",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Preperson [ENT-057]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17567252627",
+     "ops": [
+      {
+       "op": "general-mis POST /api/prepersons",
+       "page_id": "17570660438",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/prepersons/{id}",
+       "page_id": "17570136174",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/prepersons/{id}",
+       "page_id": "17570463792",
+       "flattened_levels": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Clinical info: entities",
+   "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/19688423452",
+   "tags": [
+    {
+     "name": "Allergy Intolerance [ENT-002]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17479434304",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/allergy_intolerances/{allergy_intolerance_id}",
+       "page_id": "17571873015",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/allergy_intolerances",
+       "page_id": "17571807383",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/allergy_intolerances",
+       "page_id": "17571905775",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/allergy_intolerances/{id}",
+       "page_id": "17570759220",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/allergy_intolerances",
+       "page_id": "17571709098",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/allergy_intolerances/{allergy_intolerance_id}",
+       "page_id": "17571905684",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Approval [ENT-003]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17694326785",
+     "ops": [
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/approvals",
+       "page_id": "17570562354",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/approvals/{id}",
+       "page_id": "17570890056",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patiend_id}/approvals/{id}/actions/resend",
+       "page_id": "17570890067",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/approvals",
+       "page_id": "17570726067",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/approvals/{id}",
+       "page_id": "17570922727",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patiend_id}/approvals/{id}/actions/cancel",
+       "page_id": "17570136457",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Care Plan [ENT-005]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18831246372",
+     "ops": [
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/care_plans",
+       "page_id": "17571905622",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/care_plans/{id}",
+       "page_id": "17571676282",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/care_plans",
+       "page_id": "17571709042",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/v2/patients/{patient_id}/care_plans",
+       "page_id": "19628228609",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/care_plans",
+       "page_id": "17571643543",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/care_plans/{id}/actions/cancel",
+       "page_id": "17571676299",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/care_plans/{id}/actions/complete",
+       "page_id": "17571872867",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/care_plans",
+       "page_id": "19721322497",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Care Plan Activity [ENT-006]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18831180694",
+     "ops": [
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/care_plans/{care_plan_id}/activities/prequalify",
+       "page_id": "17571872878",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/care_plans/{care_plan_id}/activities",
+       "page_id": "17571643554",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/care_plans/{care_plan_id}/activities/{id}",
+       "page_id": "17571709053",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/care_plans/{care_plan_id}/activities",
+       "page_id": "17571610817",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/care_plans/{care_plan_id}/activities/{id}/actions/cancel",
+       "page_id": "17570759126",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/care_plans/{care_plan_id}/activities/{id}/actions/complete",
+       "page_id": "17571905639",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Clinical Impression [ENT-008]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18831213242",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/clinical_impressions/{clinical_impression_id}",
+       "page_id": "17571872924",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/clinical_impressions",
+       "page_id": "17571643593",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/clinical_impressions/{clinical_impression_id}",
+       "page_id": "17571873083",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/clinical_impressions",
+       "page_id": "17570759231",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Composition [ENT-009]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18527911952",
+     "ops": [
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/composition_title",
+       "page_id": "18527191229",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/compositions",
+       "page_id": "18527191288",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/print_form",
+       "page_id": "18527191497",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/compositions/{composition_id}/actions/resend",
+       "page_id": "18527191574",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/compositions/{id}/actions/mark_in_error",
+       "page_id": "18527191635",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/search",
+       "page_id": "18527191696",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}",
+       "page_id": "18527191751",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/composition_configurations",
+       "page_id": "18527191170",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/device_dispenses/{device_dispense_id}",
+       "page_id": "18659180546",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/device_requests/{device_request_id}",
+       "page_id": "18658656360",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/episodes/{episode_id}",
+       "page_id": "18528108642",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/diagnostic_reports/{diagnostic_report_id}",
+       "page_id": "18528108697",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/encounters/{encounter_id}",
+       "page_id": "18528108752",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/care_plans/{care_plan_id}",
+       "page_id": "18528108807",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/procedures/{procedure_id}",
+       "page_id": "18528108862",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/conditions/{condition_id}",
+       "page_id": "18528108917",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/observations/{observation_id}",
+       "page_id": "18528108972",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/immunizations/{immunization_id}",
+       "page_id": "18528109027",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/service_requests/{service_request_id}",
+       "page_id": "18528109082",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{person_id}/compositions/{composition_id}/medication_requests/{id}",
+       "page_id": "18528109137",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/activities/{activity_id}",
+       "page_id": "18801164333",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{person_id}/compositions/{composition_id}/medication_dispenses/{id}",
+       "page_id": "18660327425",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/compositions/{id}/clinical_impressions/{clinical_impression_id}",
+       "page_id": "18660524033",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/jobs/{id}",
+       "page_id": "17061281793",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Condition [ENT-010]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18832326657",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/conditions/{condition_id}",
+       "page_id": "17571872941",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/conditions",
+       "page_id": "17571610857",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/conditions",
+       "page_id": "17571643610",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/conditions/{condition_id}",
+       "page_id": "17571676338",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/conditions",
+       "page_id": "17572069377",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/conditions/{id}",
+       "page_id": "17572134913",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Detected Issue [ENT-015]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18860474391",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/detected_issues",
+       "page_id": "20118765569",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/detected_issues/{detected_issue_id}",
+       "page_id": "20118667289",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/detected_issues/{detected_issue_id}/context",
+       "page_id": "20118667312",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Device [ENT-016]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18832326705",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/devices/{device_id}",
+       "page_id": "17572200449",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/devices",
+       "page_id": "17572233223",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/devices/{device_id}",
+       "page_id": "20588437097",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/devices",
+       "page_id": "17571643565",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Device Association [ENT-017]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18860605453",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/device_associations",
+       "page_id": "20118732801",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/device_associations/{device_association_id}",
+       "page_id": "20118667266",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/device_associations/{device_association_id}/context",
+       "page_id": "20118831105",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Device Dispense [ENT-019]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18860474403",
+     "ops": [
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/device_dispenses",
+       "page_id": "18904088650",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/device_dispenses/{device_dispense_id}/actions/complete",
+       "page_id": "18904580327",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/device_dispenses",
+       "page_id": "18904842241",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/device_dispenses/{device_dispense_id}",
+       "page_id": "18904842263",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/device_dispenses/{device_dispense_id}/actions/stop",
+       "page_id": "18905825281",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/device_dispenses/{device_dispense_id}/actions/mark_in_error",
+       "page_id": "18906939458",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/device_dispenses/{device_dispense_id}/context",
+       "page_id": "18906939416",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/device_dispenses",
+       "page_id": "18906939437",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Device Request [ENT-020]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18860474413",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/device_requests/{device_request_id}",
+       "page_id": "19278102605",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/device_requests",
+       "page_id": "19278102628",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/device_requests",
+       "page_id": "19615318057",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/device_requests/{device_request_id}/actions/complete",
+       "page_id": "19614859292",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/device_requests/{device_request_id}/actions/resend",
+       "page_id": "19619414017",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/device_requests/{device_request_id}/actions/mark_in_error",
+       "page_id": "19612010908",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/device_requests/{device_request_id}/actions/revoke",
+       "page_id": "19622592513",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/device_requests/{device_request_id}/context",
+       "page_id": "19615318033",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/device_requests/prequalify",
+       "page_id": "19612205744",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events POST /api/device_requests/{device_request_id}/actions/qualify",
+       "page_id": "19613419920",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/device_requests",
+       "page_id": "19618889729",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Diagnostic Report [ENT-021]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18832949339",
+     "ops": [
+      {
+       "op": "medical-events POST /api/patients/{id}/diagnostic_report_package",
+       "page_id": "17571610840",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{id}/diagnostic_report_package",
+       "page_id": "17571643582",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/diagnostic_reports/{diagnostic_report_id}",
+       "page_id": "17571676327",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/diagnostic_reports/",
+       "page_id": "17571905667",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/diagnostic_reports/approved",
+       "page_id": "17571709087",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/diagnostic_reports/{diagnostic_report_id}",
+       "page_id": "17572069394",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/diagnostic_reports/",
+       "page_id": "17572200466",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/service_groups/diagnostic_reports",
+       "page_id": "20220379169",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Encounter [ENT-026]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17479467056",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/encounters",
+       "page_id": "17572069411",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/encounters/{encounter_id}",
+       "page_id": "17572265991",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events POST /api/patients/{id}/encounter_package",
+       "page_id": "17571709115",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{id}/encounter_package",
+       "page_id": "17571872958",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/encounters/{encounter_id}",
+       "page_id": "17571643621",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/encounters",
+       "page_id": "17571872969",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/encounters/{encounter_id}",
+       "page_id": "17571807406",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/encounters",
+       "page_id": "17572200477",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Episode Of Care [ENT-027]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17479434316",
+     "ops": [
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/episodes",
+       "page_id": "17571905741",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes",
+       "page_id": "17571610885",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}",
+       "page_id": "17571610896",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/approved",
+       "page_id": "17571873026",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/episodes/{episode_id}",
+       "page_id": "17571873037",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/episodes/{episode_id}/actions/close",
+       "page_id": "17571873054",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/episodes/{episode_id}/actions/cancel",
+       "page_id": "17570759203",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/diagnoses_groups/episodes",
+       "page_id": "18023055421",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/episodes",
+       "page_id": "18917916673",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/allergy_intolerances/{allergy_intolerance_id}/context",
+       "page_id": "18681724979",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/clinical_impressions/{clinical_impression_id}/context",
+       "page_id": "17996447793",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/conditions/{condition_id}/context",
+       "page_id": "18563466419",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/devices/{device_id}/context",
+       "page_id": "18681987331",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/diagnostic_reports/{diagnostic_report_id}/context",
+       "page_id": "18563466447",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/encounters/{encounter_id}/context",
+       "page_id": "18022334586",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/immunizations/{immunization_id}/context",
+       "page_id": "18699550744",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/medication_administrations/{medication_administration_id}/context",
+       "page_id": "18564972893",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/medication_statements/{medication_statement_id}/context",
+       "page_id": "18699747509",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/observations/{observation_id}/context",
+       "page_id": "18429411565",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/procedures/{procedure_id}/context",
+       "page_id": "18563794707",
+       "flattened_levels": 1
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/risk_assessments/{risk_assessment_id}/context",
+       "page_id": "18563794739",
+       "flattened_levels": 1
+      }
+     ]
+    },
+    {
+     "name": "Groups of Diagnoses [ENT-031]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17479467181",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/diagnoses",
+       "page_id": "17572167687",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/diagnoses_groups",
+       "page_id": "20239713232",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/diagnoses_groups/{id}",
+       "page_id": "20239974669",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Immunization [ENT-033]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17479434292",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/immunizations",
+       "page_id": "17572069422",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/immunizations/{id}",
+       "page_id": "17572069433",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/immunizations",
+       "page_id": "17571905707",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/immunizations/{immunization_id}",
+       "page_id": "17571807417",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/immunizations/{immunization_id}",
+       "page_id": "17571872991",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/immunizations",
+       "page_id": "17571905724",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Medication Administration [ENT-041]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17567481983",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/medication_administrations/{medication_administration_id}",
+       "page_id": "19259064321",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/medication_administrations/",
+       "page_id": "17571709126",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Medication Dispense [ENT-042]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17359241296",
+     "ops": [
+      {
+       "op": "general-mis GET /api/persons/{person_id}/medication_requests/{id}/medication_dispenses",
+       "page_id": "18543804880",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{person_id}/medication_dispenses/{id}",
+       "page_id": "17570103547",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/pharmacy/medication_dispenses",
+       "page_id": "17570463962",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/pharmacy/medication_dispenses/{id}/actions/process",
+       "page_id": "17570332866",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/pharmacy/medication_dispenses/{id}/actions/reject",
+       "page_id": "17570922654",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/pharmacy/medication_dispenses",
+       "page_id": "17570103570",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/pharmacy/medication_dispenses/{id}",
+       "page_id": "17570693355",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/cabinet/medication_dispenses/{id}",
+       "page_id": "18546196640",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Medication Request [ENT-043]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17359110269",
+     "ops": [
+      {
+       "op": "general-mis POST /api/medication_requests/{id}/actions/qualify",
+       "page_id": "17570693366",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{person_id}/medication_requests",
+       "page_id": "17570758862",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/care_plans/{care_plan_id}/medication_requests",
+       "page_id": "17570562223",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{person_id}/medication_requests/{id}",
+       "page_id": "17570103587",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/medication_requests/{id}/actions/reject",
+       "page_id": "17570758873",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/medication_requests/{id}/actions/resend",
+       "page_id": "17570595000",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{person_id}/medication_requests/{id}/printout_form",
+       "page_id": "17570398347",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/pharmacy/medication_requests/{id}",
+       "page_id": "17570758890",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/pharmacy/medication_requests/{id}/actions/block",
+       "page_id": "17570889962",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/pharmacy/medication_requests/{id}/actions/reject",
+       "page_id": "18757419067",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/pharmacy/medication_requests/{id}/actions/unblock",
+       "page_id": "18757844993",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/medication_requests/{id}/actions/block",
+       "page_id": "18785566951",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/medication_requests/{id}/actions/unblock",
+       "page_id": "18785763473",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/pharmacy/medication_requests",
+       "page_id": "19734790145",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{person_id}/medication_requests/{medication_requests_id}/price_catalog_link",
+       "page_id": "19751338041",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Medication Request Request [ENT-044]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17358782570",
+     "ops": [
+      {
+       "op": "general-mis POST /api/medication_request_requests/prequalify",
+       "page_id": "17570660609",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis POST /api/medication_request_requests",
+       "page_id": "17570693379",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{person_id}/medication_request_requests",
+       "page_id": "17570365647",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/care_plans/{care_plan_id}/medication_request_requests",
+       "page_id": "17570529435",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis GET /api/persons/{person_id}/medication_request_requests/{id}",
+       "page_id": "17570529446",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/medication_request_requests/{id}/actions/sign",
+       "page_id": "17570824338",
+       "flattened_levels": 0
+      },
+      {
+       "op": "general-mis PATCH /api/medication_request_requests/{id}/actions/reject",
+       "page_id": "17570529463",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Medication Statement [ENT-045]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18699747489",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/medication_statements/{medication_statement_id}",
+       "page_id": "17572036621",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/medication_statements/",
+       "page_id": "17572036632",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/medication_statements/{medication_statement_id}",
+       "page_id": "19259064368",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/medication_statements/",
+       "page_id": "19259195736",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Observation [ENT-048]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17479958643",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/observations",
+       "page_id": "17572200494",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/observations/{id}",
+       "page_id": "17572266008",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/observations",
+       "page_id": "17571610907",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/observations/{observation_id}",
+       "page_id": "17571905764",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/observations/{observation_id}",
+       "page_id": "17571709149",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/observations",
+       "page_id": "17571643655",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Procedure [ENT-058]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17479925816",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/procedures/{procedure_id}",
+       "page_id": "17572036649",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/procedures",
+       "page_id": "17572102163",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/procedures",
+       "page_id": "17572036660",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/procedures/{id}",
+       "page_id": "17572266036",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/procedures",
+       "page_id": "17572134942",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{person_id}/procedures/{id}/actions/cancel",
+       "page_id": "17572102174",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/service_groups/procedures",
+       "page_id": "20220837889",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Risk Assessment [ENT-059]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17480187981",
+     "ops": [
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/risk_assessments/{risk_assessment_id}",
+       "page_id": "17572200511",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/summary/risk_assessments",
+       "page_id": "17572266019",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/risk_assessments/{risk_assessment_id}",
+       "page_id": "18699747428",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/risk_assessments",
+       "page_id": "18699747459",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Service Request [ENT-062]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/17479991344",
+     "ops": [
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/service_requests/prequalify",
+       "page_id": "17572102185",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/service_requests",
+       "page_id": "17572102196",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/service_requests",
+       "page_id": "17572134953",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/service_requests",
+       "page_id": "17572036671",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/episodes/{episode_id}/service_requests/{service_request_id}",
+       "page_id": "17572200534",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/service_requests/{service_request_id}",
+       "page_id": "17572167722",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{id}/service_requests/{id_2}/actions/cancel",
+       "page_id": "17572266059",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{id}/service_requests/{id_2}/actions/recall",
+       "page_id": "17572200551",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/service_requests/{service_request_id}/actions/resend",
+       "page_id": "17572069444",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/service_requests",
+       "page_id": "17572233252",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events POST /api/service_requests/{service_request_id}/actions/qualify",
+       "page_id": "17572069455",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/service_requests/{service_request_id}/actions/use",
+       "page_id": "17572167739",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/service_requests/{service_request_id}/actions/process",
+       "page_id": "17572200568",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/service_requests/{service_request_id}/actions/release",
+       "page_id": "17572036688",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/service_requests/{service_request_id}/actions/complete",
+       "page_id": "17572134964",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/specimens/{specimen_id}/service_requests",
+       "page_id": "19740229647",
+       "flattened_levels": 0
+      }
+     ]
+    },
+    {
+     "name": "Specimen [ENT-063]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18697617465",
+     "ops": [
+      {
+       "op": "medical-events POST /api/patients/{patient_id}/specimens",
+       "page_id": "18679365633",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/specimens",
+       "page_id": "18680283137",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/patients/{patient_id}/specimens/{id}",
+       "page_id": "18680381441",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events GET /api/specimens/{accession_identifier}",
+       "page_id": "18680381488",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/specimens/{id}/actions/process",
+       "page_id": "18680381533",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/specimens/{id}/actions/reject",
+       "page_id": "18680414209",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/specimens/{id}/actions/cancel",
+       "page_id": "18680381577",
+       "flattened_levels": 0
+      },
+      {
+       "op": "medical-events PATCH /api/patients/{patient_id}/specimens/{id}/actions/invalidate",
+       "page_id": "18680381622",
+       "flattened_levels": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Integrations: entities",
+   "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/19688882191",
+   "tags": [
+    {
+     "name": "Integrations [ENT-073]",
+     "url": "https://e-health-ua.atlassian.net/wiki/spaces/ESOZ/pages/18860671014",
+     "ops": [
+      {
+       "op": "general-mis GET /api/minfin_validations_details",
+       "page_id": "19756351564",
+       "flattened_levels": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
