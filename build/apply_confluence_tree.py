@@ -89,20 +89,43 @@ def specs(site):
 
 def tree(site, overlay_path):
     ov = json.load(open(overlay_path, encoding="utf-8"))
+    mp = os.path.join(os.path.dirname(overlay_path), "manual-placement.json")
+    manual = json.load(open(mp, encoding="utf-8"))["ops"] if os.path.exists(mp) else {}
     report = {}
     for file_svc, path in specs(site):
         doc = load(path)
         present = {(s, m, p) for s, m, p, _, _ in iter_ops(doc, file_svc)}
-        target, rank, groups = {}, 0, []          # (svc, METHOD, path) -> (rank, group, tag, tag url)
+        target, rank, all_tags = {}, 0, {}       # (svc, METHOD, path) -> (rank, group, tag, tag url)
         for g in ov["groups"]:
-            gtags = []
             for t in g["tags"]:
-                tname, used = clean_name(t["name"]), False
+                tname = clean_name(t["name"])
+                all_tags.setdefault(tname, (g["name"], t["url"]))
                 for o in t["ops"]:
                     k = tuple(o["op"].split(" ", 2))
                     if k in present:
-                        target[k] = (rank, g["name"], tname, t["url"]); rank += 1; used = True
-                if used: gtags.append((tname, t["url"]))
+                        target[k] = (rank, g["name"], tname, t["url"]); rank += 1
+        # operations without a Confluence page: manual entity (overlay/manual-placement.json), then every
+        # '<path>/decoded-payload' joins the entity of its operation, right after it
+        last = collections.defaultdict(lambda: -1)
+        for r, _g, tname, _u in target.values(): last[tname] = max(last[tname], r)
+        n_manual = n_payload = 0
+        for key, tname in sorted(manual.items()):
+            k = tuple(key.split(" ", 2))
+            if k in present and k not in target:
+                if tname not in all_tags: sys.exit(f"manual-placement: unknown entity {tname!r} for {key}")
+                last[tname] += 0.001
+                target[k] = (last[tname], all_tags[tname][0], tname, all_tags[tname][1]); n_manual += 1
+        for k in sorted(present):
+            s, m, p = k
+            parent = (s, m, p[: -len("/decoded-payload")])
+            if k not in target and p.endswith("/decoded-payload") and parent in target:
+                r, gname, tname, turl = target[parent]
+                target[k] = (r + 0.0005, gname, tname, turl); n_payload += 1
+        groups = []
+        for g in ov["groups"]:
+            used = {tname for _r, _g, tname, _u in target.values()}
+            gtags = list(dict.fromkeys((clean_name(t["name"]), t["url"]) for t in g["tags"] if clean_name(t["name"]) in used
+                                       and all_tags[clean_name(t["name"])][0] == g["name"]))
             if gtags: groups.append((clean_name(g["name"]), g["url"], gtags))
 
         old_tags = {t["name"]: t for t in doc.get("tags") or []}
@@ -178,10 +201,10 @@ def tree(site, overlay_path):
         doc["x-esoz-order"] = {f"{s} {m} {p}": r for (s, m, p), (r, *_rest) in target.items()}   # read by `variants`
         dump(doc, path)
         n_var = sum(1 for *_x, k in iter_ops(doc, file_svc) if k)
-        report[file_svc] = {"mapped_ops": len(new_tag_of), "unmapped_ops": len(present) - len(new_tag_of), "variants": n_var,
+        report[file_svc] = {"manual_ops": n_manual, "payload_ops": n_payload, "mapped_ops": len(new_tag_of), "unmapped_ops": len(present) - len(new_tag_of), "variants": n_var,
                             "groups": [g["name"] for g in tag_groups], "description_moves": moves}
         print(f"  {file_svc}: {len(new_tag_of)} of {len(present)} operations (incl. {n_var} variants) into {len(groups)} groups / "
-              f"{sum(len(g[2]) for g in groups)} entity tags; unmapped kept in {left}; {len(moves)} description sections placed")
+              f"{sum(len(g[2]) for g in groups)} entity tags (manual {n_manual}, payload {n_payload}); unmapped kept in {left}; {len(moves)} description sections placed")
     json.dump(report, open(os.path.join(site, "confluence-tree-report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     idx = os.path.join(site, "index.html")
