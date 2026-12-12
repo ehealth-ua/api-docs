@@ -20,14 +20,14 @@
       "page": "index.html",
       "slug": "general-mis",
       "source": "specs/general-mis.yaml",
-      "source_sha256": "f22a795aa7119a2f6b1628b64fbca7eee9ede605b0ea940972aa1eed39972140",
+      "source_sha256": "94fdb4daaf04299491595e4f85bb46b52cfef25f157a4a7a81334bab41594390",
       "page_sha256": "5f3079ae3720858b6ff3f13be0ddfc82739a4d1170d46ab6229b9de9bb759965"
     },
     "scalar-docs/medical-events.json": {
       "page": "index.html",
       "slug": "medical-events",
       "source": "specs/medical-events.yaml",
-      "source_sha256": "8610bcca0f194c5493e414721bbc6da0a0ae92c1aeeeb2b4b72c84992490c3a9",
+      "source_sha256": "6a2be267cd1a23dcb5a877348d68fe95cfb7850b22fa20156569eaecd409904e",
       "page_sha256": "5f3079ae3720858b6ff3f13be0ddfc82739a4d1170d46ab6229b9de9bb759965"
     }
   }

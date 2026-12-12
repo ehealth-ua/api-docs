@@ -17622,6 +17622,7 @@ paths:
                               record_type:
                                 type: string
                                 example: relationship_confirmation
+                                description: '`Dictionary DOCUMENT_RELATIONSHIP_RECORD_TYPE`'
                         relationship_verification_details:
                           type: object
                           properties:
@@ -131217,6 +131218,7 @@ components:
                     record_type:
                       type: string
                       example: relationship_confirmation
+                      description: '`Dictionary DOCUMENT_RELATIONSHIP_RECORD_TYPE`'
               relationship_verification_details:
                 type: object
                 required:
@@ -131226,9 +131228,11 @@ components:
                   verification_status:
                     type: string
                     example: VERIFICATION_NEEDED
+                    description: status of relationship verification according to `PERSONS_RELATIONSHIP_VERIFICATION_STATUSES` dictionary
                   verification_reason:
                     type: string
                     example: MANUAL_CREATED_BY_DOCTOR
+                    description: how current relationship verification status has been set according to `PERSONS_RELATIONSHIP_VERIFICATION_REASONS` dictionary
                   verification_comment:
                     type: string
                     example: Підтверджено на підставі свідоцтва про народження
@@ -137430,6 +137434,7 @@ components:
               record_type:
                 type: string
                 example: relationship_confirmation
+                description: '`Dictionary DOCUMENT_RELATIONSHIP_RECORD_TYPE`'
         relationship_verification_details:
           type: object
           required:
