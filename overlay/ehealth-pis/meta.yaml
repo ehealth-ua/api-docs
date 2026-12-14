@@ -3,5 +3,5 @@
 version:
   prod: "9.11.0.3 v.2"
   preprod: "9.15.15"
-  stage: "9.11.0 v.3"
+  stage: "9.15.11"
   demo: "9.15.20"
