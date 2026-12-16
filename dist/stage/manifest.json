@@ -1,34 +1,13 @@
 {
   "generator": 1,
-  "bundle_sha256": "d781b70e9c4d5f9c097c20344d2be5b503c557967d7aca4b98434dcdbdaaacf4",
+  "bundle_sha256": "d0f25f992ab4772c92ffbb448644c1c63402f11d2f3df77f950ccc9df3dc0d11",
   "documents": {
-    "scalar-docs/ehealth-pis.json": {
+    "scalar-docs/ehealth.json": {
       "page": "index.html",
-      "slug": "ehealth-pis",
-      "source": "specs/ehealth-pis.yaml",
-      "source_sha256": "5a73a97af1733760c39037106ef86a5051c44f81c1bd1523b64ced63693cb6ef",
-      "page_sha256": "5f3079ae3720858b6ff3f13be0ddfc82739a4d1170d46ab6229b9de9bb759965"
-    },
-    "scalar-docs/ehealth-trusted-pis.json": {
-      "page": "index.html",
-      "slug": "ehealth-trusted-pis",
-      "source": "specs/ehealth-trusted-pis.yaml",
-      "source_sha256": "12fde78db41b768a347758351ed3c08e5e60200c3e8c2259ecb04fc5f5048205",
-      "page_sha256": "5f3079ae3720858b6ff3f13be0ddfc82739a4d1170d46ab6229b9de9bb759965"
-    },
-    "scalar-docs/general-mis.json": {
-      "page": "index.html",
-      "slug": "general-mis",
-      "source": "specs/general-mis.yaml",
-      "source_sha256": "aa3b6fa9f4afe574157df28499bc0a72339a2c38c31a50c36a1dc7ffe56c7170",
-      "page_sha256": "5f3079ae3720858b6ff3f13be0ddfc82739a4d1170d46ab6229b9de9bb759965"
-    },
-    "scalar-docs/medical-events.json": {
-      "page": "index.html",
-      "slug": "medical-events",
-      "source": "specs/medical-events.yaml",
-      "source_sha256": "9dcea47cef094118746fdb765da38ea3ef50e3096a92ce979a8b388ee7df5d45",
-      "page_sha256": "5f3079ae3720858b6ff3f13be0ddfc82739a4d1170d46ab6229b9de9bb759965"
+      "slug": "ehealth",
+      "source": "specs/ehealth.yaml",
+      "source_sha256": "1c3f4f9b18cc68cfe3c299f37e7ca1a144606d41206622c3bfff060aaa490f43",
+      "page_sha256": "9f17f84e34372a3a4e5c98be0c8f2b0dda2f3a3533ca38b6c402cbfc85bcdb88"
     }
   }
 }

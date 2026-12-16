@@ -21,6 +21,7 @@
         color:#fff;background:rgba(0,118,189,.92);padding:2px 9px;border-radius:11px;
         box-shadow:0 1px 3px rgba(0,0,0,.2);pointer-events:none;}
       #deploy-badge:empty{display:none;}
+      /* merged-table-css */ .markdown table{table-layout:auto!important}.markdown th,.markdown td{word-break:normal!important;overflow-wrap:break-word!important}
     </style>
   </head>
   <body>
@@ -46,8 +47,8 @@
         (cd scripts/scalar_prebuild && npm ci) && node scripts/scalar_prebuild/prebuild.mjs . index.html
       CI (prebuild.mjs --check .) fails a PR whose JSON is stale.
 
-      To add/remove a service: edit SOURCES below, drop/remove the spec under
-      specs/<service>.yaml, and regenerate as above.
+      One merged document (scalar-docs/ehealth.json) built from the four services
+      by build/regen_dist.sh; see README "Об'єднаний документ".
     -->
     <div id="deploy-badge" title="Last deployed"></div>
     <div id="app"></div>
@@ -63,22 +64,22 @@
       })();
     </script>
     <script src="/assets/example-styles.js?v=07d4e313"></script>
-    <script src="/assets/scalar.standalone.js?v=1.63.0-ehealth-custom.d781b70e"></script>
+    <!-- old-service-prefix: /<service>/<rest> -> /<rest> (operations: confluence-tree-redirects.js) -->
+    <script>(function(){var m=location.pathname.match(/^\/(medical-events|general-mis|ehealth-pis|ehealth-trusted-pis)(\/.*)?$/);if(m&&!/\/tag\/[^\/]+\/(GET|POST|PUT|PATCH|DELETE)\//.test(m[2]||''))history.replaceState(null,'',(m[2]||'/')+location.search+location.hash);})();</script>
+    <script src="/confluence-tree-redirects.js"></script>
+    <script src="/assets/scalar.standalone.js?v=1.63.0-ehealth-custom.d0f25f99"></script>
     <script>
       // Document switcher entries, in display order. title -> left-panel label.
       const SOURCES = [
-        { slug: 'medical-events',      title: 'Medical Events',                 url: 'scalar-docs/medical-events.json' },
-        { slug: 'general-mis',         title: 'General MIS',                    url: 'scalar-docs/general-mis.json' },
-        { slug: 'ehealth-pis',         title: 'eHealth PIS',                    url: 'scalar-docs/ehealth-pis.json' },
-        { slug: 'ehealth-trusted-pis', title: 'eHealth Trusted PIS',            url: 'scalar-docs/ehealth-trusted-pis.json' },
+        { slug: 'ehealth', title: 'eHealth API', url: 'scalar-docs/ehealth.json' },
       ];
 
-      // Tab title = "<Service> | eHealth API". nginx serves the same string in
-      // <title>/og:title for /<service>/..., so link previews match the tab.
+      // Tab title = "eHealth API". nginx serves the same string in
+      // <title>/og:title, so link previews match the tab.
       function syncTitle() {
         var seg = location.pathname.replace(/^\//, '').split('/')[0];
         var src = SOURCES.find(function (x) { return x.slug === seg; }) || SOURCES[0];
-        var t = src.title + ' | eHealth API';
+        var t = src.title;
         if (document.title !== t) document.title = t;
       }
       ['pushState', 'replaceState'].forEach(function (m) {
@@ -104,5 +105,6 @@
         orderRequiredPropertiesFirst: false,
       });
     </script>
+    <script src="/assets/scalar-collapsible-groups.js?v=cfb904f8"></script>
   </body>
 </html>
