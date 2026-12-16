@@ -85,12 +85,17 @@ def main(site):
     for svc, key, title in SERVICES:
         doc = specs[svc]
         # schemas: share identical, rename clashing
+        # (repeat until stable: a schema that points to a renamed one differs too)
         renames = {}
-        for name, sch in ((doc.get("components") or {}).get("schemas") or {}).items():
-            if name in schemas and j(schemas[name]) != j(sch):
-                renames[name] = f"{name}__{key}"
+        while True:
+            own = rename_refs((doc.get("components") or {}).get("schemas") or {}, renames)
+            more = {n: f"{n}__{key}" for n, s in own.items() if n not in renames and n in schemas and j(schemas[n]) != j(s)}
+            if not more:
+                break
+            renames.update(more)
         doc = rename_refs(doc, renames)
         for name, sch in ((doc.get("components") or {}).get("schemas") or {}).items():
+            name = renames.get(name, name)
             if name not in schemas:
                 schemas[name] = sch; owner[name] = svc
         if renames: report["renamed_schemas"][svc] = sorted(renames)
@@ -151,6 +156,12 @@ def main(site):
     merged["tags"] = tags
     merged["paths"] = paths
     merged["components"] = {**(base.get("components") or {}), "schemas": schemas}
+    # a $ref the merge broke (one already missing in the service spec itself is left as delivered)
+    own_missing = {n for d in specs.values() for n in set(re.findall(r'"#/components/schemas/([^"]+)"', j(d)))
+                   - set(((d.get("components") or {}).get("schemas") or {}))}
+    dangling = sorted(set(re.findall(r'"#/components/schemas/([^"]+)"', j(merged))) - set(schemas) - own_missing)
+    if dangling:
+        sys.exit(f"{len(dangling)} $ref(s) point to no schema: " + ", ".join(dangling))
     for svc, _, _ in SERVICES:
         os.remove(os.path.join(site, "specs", svc + ".yaml"))
         js = os.path.join(site, "scalar-docs", svc + ".json")

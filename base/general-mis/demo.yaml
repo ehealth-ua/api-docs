@@ -16706,13 +16706,8 @@ paths:
                         example: "forbidden"
                         type: string
                         description: Atom that represents error type.
-                      message:
-                        example: "Active declaration belongs to another msp"
-                        type: string
-                        description: Human-readable error message. This is for developers, not end-users.
                     required:
                       - type
-                      - message
                     additionalProperties: false
               example:
                 meta:
@@ -16722,7 +16717,6 @@ paths:
                   request_id: 6617aeec-15e2-4d6f-b9bd-53559c358f97#17810
                 error:
                   type: forbidden
-                  message: Active declaration belongs to another msp
       summary: Get Person Declaration
       operationId: Get Person Declaration
       description: 'This method allows to receive active person declarations issued by current legal entity (based on access_token). It can be used to check if Patient has active declarations in other Legal Entities.
@@ -17622,6 +17616,7 @@ paths:
                               record_type:
                                 type: string
                                 example: relationship_confirmation
+                                description: '`Dictionary DOCUMENT_RELATIONSHIP_RECORD_TYPE`'
                         relationship_verification_details:
                           type: object
                           properties:
@@ -103100,6 +103095,7 @@ components:
               record_type:
                 type: string
                 example: relationship_confirmation
+                description: '`Dictionary DOCUMENT_RELATIONSHIP_RECORD_TYPE`'
             required:
               - record_type
         relationship_verification_details:
@@ -130482,6 +130478,7 @@ components:
                     record_type:
                       type: string
                       example: relationship_confirmation
+                      description: '`Dictionary DOCUMENT_RELATIONSHIP_RECORD_TYPE`'
               relationship_verification_details:
                 type: object
                 required:
@@ -130491,9 +130488,11 @@ components:
                   verification_status:
                     type: string
                     example: VERIFICATION_NEEDED
+                    description: status of relationship verification according to `PERSONS_RELATIONSHIP_VERIFICATION_STATUSES` dictionary
                   verification_reason:
                     type: string
                     example: MANUAL_CREATED_BY_DOCTOR
+                    description: how current relationship verification status has been set according to `PERSONS_RELATIONSHIP_VERIFICATION_REASONS` dictionary
                   verification_comment:
                     type: string
                     example: Підтверджено на підставі свідоцтва про народження
@@ -131209,6 +131208,7 @@ components:
               record_type:
                 type: string
                 example: relationship_confirmation
+                description: '`Dictionary DOCUMENT_RELATIONSHIP_RECORD_TYPE`'
         relationship_verification_details:
           type: object
           required:

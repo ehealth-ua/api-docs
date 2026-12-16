@@ -6926,6 +6926,9 @@ paths:
                                                       example: "observation"
                                                       type: string
                                                       description: Symbol in syntax defined by the system
+                                                      enum:
+                                                      - observation
+                                                      - condition
                                                   required:
                                                   - system
                                                   - code
@@ -7340,6 +7343,9 @@ paths:
                                                     example: "observation"
                                                     type: string
                                                     description: Symbol in syntax defined by the system
+                                                    enum:
+                                                    - observation
+                                                    - condition
                                                 required:
                                                 - system
                                                 - code
@@ -13651,6 +13657,9 @@ paths:
                                                     example: "observation"
                                                     type: string
                                                     description: Symbol in syntax defined by the system
+                                                    enum:
+                                                    - observation
+                                                    - condition
                                                 required:
                                                 - system
                                                 - code
@@ -14032,6 +14041,9 @@ paths:
                                                       example: "observation"
                                                       type: string
                                                       description: Symbol in syntax defined by the system
+                                                      enum:
+                                                      - observation
+                                                      - condition
                                                   required:
                                                   - system
                                                   - code
@@ -40297,6 +40309,9 @@ paths:
                                                     example: "observation"
                                                     type: string
                                                     description: Symbol in syntax defined by the system
+                                                    enum:
+                                                    - observation
+                                                    - condition
                                                 required:
                                                 - system
                                                 - code
@@ -50539,6 +50554,9 @@ paths:
                                                       example: "observation"
                                                       type: string
                                                       description: Symbol in syntax defined by the system
+                                                      enum:
+                                                      - observation
+                                                      - condition
                                                   required:
                                                   - system
                                                   - code
@@ -50940,6 +50958,9 @@ paths:
                                                     example: "observation"
                                                     type: string
                                                     description: Symbol in syntax defined by the system
+                                                    enum:
+                                                    - observation
+                                                    - condition
                                                 required:
                                                 - system
                                                 - code
@@ -96769,6 +96790,10 @@ components:
                                         properties:
                                           code:
                                             type: string
+                                            example: observation
+                                            enum:
+                                            - observation
+                                            - condition
     Condition_Response:
       type: object
       required:
@@ -96964,6 +96989,9 @@ components:
                                           code:
                                             type: string
                                             example: observation
+                                            enum:
+                                            - observation
+                                            - condition
     Observation:
       type: object
       properties: {}
@@ -119006,6 +119034,9 @@ components:
                                                         type: string
                                                         example: observation
                                                         description: Symbol in syntax defined by the system
+                                                        enum:
+                                                        - observation
+                                                        - condition
                                           required:
                                             - coding
                                       description: Description of identifier

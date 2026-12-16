@@ -6924,6 +6924,9 @@ paths:
                                                       example: "observation"
                                                       type: string
                                                       description: Symbol in syntax defined by the system
+                                                      enum:
+                                                      - observation
+                                                      - condition
                                                   required:
                                                   - system
                                                   - code
@@ -7338,6 +7341,9 @@ paths:
                                                     example: "observation"
                                                     type: string
                                                     description: Symbol in syntax defined by the system
+                                                    enum:
+                                                    - observation
+                                                    - condition
                                                 required:
                                                 - system
                                                 - code
@@ -13647,6 +13653,9 @@ paths:
                                                     example: "observation"
                                                     type: string
                                                     description: Symbol in syntax defined by the system
+                                                    enum:
+                                                    - observation
+                                                    - condition
                                                 required:
                                                 - system
                                                 - code
@@ -14028,6 +14037,9 @@ paths:
                                                       example: "observation"
                                                       type: string
                                                       description: Symbol in syntax defined by the system
+                                                      enum:
+                                                      - observation
+                                                      - condition
                                                   required:
                                                   - system
                                                   - code
@@ -40263,6 +40275,9 @@ paths:
                                                     example: "observation"
                                                     type: string
                                                     description: Symbol in syntax defined by the system
+                                                    enum:
+                                                    - observation
+                                                    - condition
                                                 required:
                                                 - system
                                                 - code
@@ -50505,6 +50520,9 @@ paths:
                                                       example: "observation"
                                                       type: string
                                                       description: Symbol in syntax defined by the system
+                                                      enum:
+                                                      - observation
+                                                      - condition
                                                   required:
                                                   - system
                                                   - code
@@ -50906,6 +50924,9 @@ paths:
                                                     example: "observation"
                                                     type: string
                                                     description: Symbol in syntax defined by the system
+                                                    enum:
+                                                    - observation
+                                                    - condition
                                                 required:
                                                 - system
                                                 - code
@@ -119198,6 +119219,9 @@ components:
                                                         type: string
                                                         example: observation
                                                         description: Symbol in syntax defined by the system
+                                                        enum:
+                                                        - observation
+                                                        - condition
                                           required:
                                             - coding
                                       description: Description of identifier
