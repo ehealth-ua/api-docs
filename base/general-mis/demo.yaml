@@ -96498,7 +96498,7 @@ paths:
                           names:
                             type: array
                             items:
-                              $ref: '#/components/schemas/Equipment_name'
+                              $ref: '#/components/schemas/Person_name'
                           birth_date:
                             example: "2009-07-05"
                             type: string
@@ -96930,7 +96930,7 @@ paths:
                     names:
                       type: array
                       items:
-                        $ref: '#/components/schemas/Equipment_name'
+                        $ref: '#/components/schemas/Person_name'
                     birth_date:
                       example: "2009-07-05"
                       type: string
@@ -97144,7 +97144,7 @@ paths:
                             names:
                               type: array
                               items:
-                                $ref: '#/components/schemas/Equipment_name'
+                                $ref: '#/components/schemas/Person_name'
                           required:
                             - names
                           description: Object that described a Patient
@@ -97305,7 +97305,7 @@ paths:
                           names:
                             type: array
                             items:
-                              $ref: '#/components/schemas/Equipment_name'
+                              $ref: '#/components/schemas/Person_name'
                           birth_date:
                             example: "2009-07-05"
                             type: string
@@ -97700,7 +97700,7 @@ paths:
                           names:
                             type: array
                             items:
-                              $ref: '#/components/schemas/Equipment_name'
+                              $ref: '#/components/schemas/Person_name'
                           birth_date:
                             example: "2009-07-05"
                             type: string
@@ -98308,7 +98308,7 @@ paths:
                           names:
                             type: array
                             items:
-                              $ref: '#/components/schemas/Equipment_name'
+                              $ref: '#/components/schemas/Person_name'
                           birth_date:
                             example: "2009-07-05"
                             type: string
@@ -128365,6 +128365,30 @@ components:
           description: ISO 8601 date and time in UTC timezone.
         updated_by:
           type: string
+    Person_name:
+      type: object
+      required:
+        - first_name
+        - language
+        - no_last_name
+      properties:
+        first_name:
+          type: string
+          example: Петро
+        last_name:
+          type: string
+          example: Іванов
+        second_name:
+          type: string
+          example: Миколайович
+        language:
+          type: string
+          example: uk
+          description: Value from the `LANGUAGE` dictionary
+        no_last_name:
+          type: boolean
+          example: false
+          description: An indicator of whether the person has a last name
     Equipment_name:
       type: object
       required:
@@ -130227,7 +130251,7 @@ components:
             names:
               type: array
               items:
-                $ref: '#/components/schemas/Equipment_name'
+                $ref: '#/components/schemas/Person_name'
           description: Object that described a Patient
         version:
           type: number

@@ -21187,7 +21187,7 @@ paths:
                         example: "80a9e15b-b71b-4caf-8f2e-ff247e8a5600"
                         type: string
                       status:
-                        example: "inactive"
+                        example: "implanted"
                         type: string
                         description: '`dictionary - device_association_statuses`'
                       body_site:
@@ -21430,7 +21430,7 @@ paths:
               example:
                 data:
                   id: 80a9e15b-b71b-4caf-8f2e-ff247e8a5600
-                  status: inactive
+                  status: implanted
                   body_site:
                     coding:
                     - system: eHealth/body_structures
@@ -21551,7 +21551,7 @@ paths:
                           example: "80a9e15b-b71b-4caf-8f2e-ff247e8a5600"
                           type: string
                         status:
-                          example: "inactive"
+                          example: "implanted"
                           type: string
                           description: '`dictionary - device_association_statuses`'
                         body_site:
@@ -21810,7 +21810,7 @@ paths:
                   request_id: req-adasdoijasdojsda
                 data:
                 - id: 80a9e15b-b71b-4caf-8f2e-ff247e8a5600
-                  status: inactive
+                  status: implanted
                   body_site:
                     coding:
                     - system: eHealth/body_structures
@@ -22129,7 +22129,7 @@ paths:
                           example: "80a9e15b-b71b-4caf-8f2e-ff247e8a5600"
                           type: string
                         status:
-                          example: "inactive"
+                          example: "preliminary"
                           type: string
                           description: '`dictionary - detected_issue_statuses`'
                         code:
@@ -22143,12 +22143,12 @@ paths:
                                 type: object
                                 properties:
                                   system:
-                                    example: "detected_issue_categories"
+                                    example: "detected_issue_codes"
                                     type: string
                                   code:
                                     example: "default"
                                     type: string
-                                    description: '`dictionary -  detected_issue_categories`'
+                                    description: '`dictionary - detected_issue_codes`'
                                 required:
                                 - system
                                 - code
@@ -22511,10 +22511,10 @@ paths:
               example:
                 data:
                   id: 80a9e15b-b71b-4caf-8f2e-ff247e8a5600
-                  status: inactive
+                  status: preliminary
                   code:
                     coding:
-                    - system: detected_issue_categories
+                    - system: detected_issue_codes
                       code: default
                   identified_date_time: '2018-08-02T10:45:16.000Z'
                   detail: some description
@@ -22651,7 +22651,7 @@ paths:
                             example: "80a9e15b-b71b-4caf-8f2e-ff247e8a5600"
                             type: string
                           status:
-                            example: "inactive"
+                            example: "preliminary"
                             type: string
                             description: '`dictionary - detected_issue_statuses`'
                           code:
@@ -22665,12 +22665,12 @@ paths:
                                   type: object
                                   properties:
                                     system:
-                                      example: "detected_issue_categories"
+                                      example: "detected_issue_codes"
                                       type: string
                                     code:
                                       example: "default"
                                       type: string
-                                      description: '`dictionary -  detected_issue_categories`'
+                                      description: '`dictionary - detected_issue_codes`'
                                   required:
                                   - system
                                   - code
@@ -23050,10 +23050,10 @@ paths:
                   request_id: req-adasdoijasdojsda
                 data:
                 - id: 80a9e15b-b71b-4caf-8f2e-ff247e8a5600
-                  status: inactive
+                  status: preliminary
                   code:
                     coding:
-                    - system: detected_issue_categories
+                    - system: detected_issue_codes
                       code: default
                   identified_date_time: '2018-08-02T10:45:16.000Z'
                   detail: some description
@@ -100114,6 +100114,11 @@ components:
           description: Item used during observation.
         status:
           type: string
+          enum:
+            - implanted
+            - explanted
+            - attached
+            - unattached
           description: '`dictionary - device_association_statuses`'
         body_site:
           allOf:
@@ -100224,6 +100229,9 @@ components:
             type: string
           status:
             type: string
+            enum:
+              - preliminary
+              - mitigated
             description: '`dictionary - detected_issue_statuses`'
           code:
             allOf:
@@ -100241,7 +100249,7 @@ components:
                           type: string
                         code:
                           type: string
-                          description: '`dictionary -  detected_issue_categories`'
+                          description: '`dictionary - detected_issue_codes`'
             description: Specific type of detected issue
           encounter:
             allOf:
@@ -119065,8 +119073,11 @@ components:
           example: 80a9e15b-b71b-4caf-8f2e-ff247e8a5600
         status:
           type: string
+          enum:
+            - preliminary
+            - mitigated
           description: '`dictionary - detected_issue_statuses`'
-          example: inactive
+          example: preliminary
         code:
           allOf:
             - $ref: '#/components/schemas/Codeable_Concept_DecodedPayload'
@@ -119084,10 +119095,10 @@ components:
                         properties:
                           system:
                             type: string
-                            example: detected_issue_categories
+                            example: detected_issue_codes
                           code:
                             type: string
-                            description: '`dictionary -  detected_issue_categories`'
+                            description: '`dictionary - detected_issue_codes`'
                             example: default
               required:
                 - coding
@@ -119356,10 +119367,10 @@ components:
           description: another Detected Issue on which this is based on
       example:
         id: 80a9e15b-b71b-4caf-8f2e-ff247e8a5600
-        status: inactive
+        status: preliminary
         code:
           coding:
-            - system: detected_issue_categories
+            - system: detected_issue_codes
               code: default
           text: string
         encounter:
@@ -122258,8 +122269,13 @@ components:
           description: Item used during observation.
         status:
           type: string
+          enum:
+            - implanted
+            - explanted
+            - attached
+            - unattached
           description: '`dictionary - device_association_statuses`'
-          example: inactive
+          example: implanted
         body_site:
           allOf:
             - $ref: '#/components/schemas/Codeable_Concept_DecodedPayload'
@@ -122381,7 +122397,7 @@ components:
                   code: device
               text: string
             value: 9183a36b-4d45-4244-9339-63d81cd08d9c
-        status: inactive
+        status: implanted
         body_site:
           coding:
             - system: eHealth/body_structures
