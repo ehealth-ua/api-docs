@@ -28276,9 +28276,11 @@ paths:
                   consumer_id: 25c03af6-69bd-439e-b0dd-f1669b3dbbfd
                   redirect_uri: https://example2.com
                   secret: ZlFOaHBTR0d3Q0hQcDEraHVYdXBVZz09
-      summary: Refresh client secret
-      operationId: Refresh client secret
-      description: 'This method is used to refresh client secret for specified client connection
+      summary: Refresh client secret - Unavailable
+      operationId: Refresh client secret - Unavailable
+      description: 'This endpoint is no longer available
+      
+        This method is used to refresh client secret for specified client connection
 
         Only legal entity owner can request new client secret for his own legal entity
 
